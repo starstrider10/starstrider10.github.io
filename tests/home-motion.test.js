@@ -112,7 +112,12 @@ function exhibitionPage() {
     },
     getElementById: id => ({ exhibition: home, 'motion-toggle': control })[id],
     createElement: tag => tag === 'dialog' ? dialog : {
-      scrollLeft: 0, scrollWidth: 900, clientWidth: 400, addEventListener() {}
+      scrollLeft: 0, scrollWidth: 900, clientWidth: 400,
+      children: Array.from({length: 4}, (_, id) => ({id, offsetWidth:200})),
+      get firstElementChild() { return this.children[0]; },
+      append(item) { this.children.push(this.children.shift()); },
+      contains(item) { return this.children.includes(item); },
+      addEventListener() {}
     },
     addEventListener() {},
     querySelectorAll: () => []
@@ -121,6 +126,7 @@ function exhibitionPage() {
   const context = vm.createContext({
     document, window: { addEventListener() {} },
     matchMedia: query => query.includes('reduce') ? preference : { matches: false },
+    getComputedStyle: () => ({columnGap:'20px'}),
     requestAnimationFrame: fn => { nextFrame = fn; }
   });
   for (const file of ['portfolio-data.js', 'exhibition.js']) {
@@ -130,7 +136,7 @@ function exhibitionPage() {
     tick: time => nextFrame(time) };
 }
 
-test('exhibition pauses for manual control, viewer, and hidden tab', () => {
+test('exhibition pauses manually and when hidden; viewer leaves background moving', () => {
   const p = exhibitionPage();
   const left = () => p.lanes[0].scrollLeft;
   p.tick(20);
@@ -142,11 +148,12 @@ test('exhibition pauses for manual control, viewer, and hidden tab', () => {
   p.control.onclick({currentTarget:p.control});
   p.dialog.open = true;
   p.tick(80);
-  assert.equal(left(), moving);
+  assert.ok(left() > moving);
+  const behindViewer = left();
   p.dialog.open = false;
   p.document.hidden = true;
   p.tick(100);
-  assert.equal(left(), moving);
+  assert.equal(left(), behindViewer);
   p.document.hidden = false;
   p.tick(120);
   assert.ok(left() > moving);
@@ -169,4 +176,31 @@ test('exhibition preference changes stop drift without rebuilding tiles', () => 
   p.tick(60);
   assert.ok(lane.scrollLeft > initial);
   assert.equal(p.control.hidden, false);
+});
+
+// ponytail: exercise real lane recycling through multiple wraps, rather than matching source text.
+test('all Home lanes travel left continuously and recycle in order', () => {
+  const p = exhibitionPage();
+  const originals = p.lanes.map(lane => [...lane.children]);
+  for (let frame=1; frame<=1500; frame++) p.tick(frame * 50);
+  for (const [i,lane] of p.lanes.entries()) {
+    assert.ok(lane.scrollLeft >= 0 && lane.scrollLeft < 220);
+    assert.equal(lane.children.length, 4);
+    assert.deepEqual(new Set(lane.children), new Set(originals[i]));
+    const wraps = Math.floor(1500 * .05 * (i % 2 ? 12 : 16) / 220);
+    assert.equal(lane.children[0], originals[i][wraps % 4]);
+  }
+});
+
+test('keyboard focus holds only its lane while other lanes continue', () => {
+  const p = exhibitionPage();
+  const button = p.lanes[0].children[0];
+  button.matches = () => true;
+  button.scrollIntoView = () => {};
+  p.document.activeElement = button;
+  p.listeners.focusin({target:button});
+  p.tick(50);
+  assert.equal(p.lanes[0].scrollLeft, 0);
+  assert.ok(p.lanes[1].scrollLeft > 0);
+  assert.ok(p.lanes[2].scrollLeft > 0);
 });

@@ -22,23 +22,23 @@ function projectMedia(project) {
         </div>
         <div class="featured-film-actions">
           <button class="text-link" type="button" data-play-film>Play full film</button>
-          <a class="text-link" href="${escapeHTML(project.instagramUrl)}" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+          <a class="text-link" href="${escapeHTML(project.instagramUrl)}" target="_blank" rel="noopener noreferrer">Watch on Instagram</a>
         </div>`;
     }
     if (project.video) {
         const dimensions = Number.isFinite(project.video.width) && Number.isFinite(project.video.height)
             ? ` width="${project.video.width}" height="${project.video.height}"` : '';
-        return `<div class="native-film"><video class="native-video ${project.format === 'vertical' ? 'vertical-video' : ''}"${dimensions} controls playsinline preload="none" poster="${escapeHTML(project.video.poster || '')}" aria-label="${title}"><source src="${escapeHTML(project.video.src)}">${project.video.captions ? `<track kind="captions" src="${escapeHTML(project.video.captions)}" srclang="en" label="English" default>` : ''}<a href="${escapeHTML(project.video.src)}">Watch ${title}</a></video>${project.compact ? '' : `<p class="film-privacy"><a href="${escapeHTML(project.video.src)}" target="_blank" rel="noopener noreferrer">Open video ↗</a></p>`}</div>`;
+        return `<div class="native-film"><video class="native-video ${project.format === 'vertical' ? 'vertical-video' : ''}"${dimensions} controls playsinline preload="none" poster="${escapeHTML(project.video.poster || '')}" aria-label="${title}"><source src="${escapeHTML(project.video.src)}">${project.video.captions ? `<track kind="captions" src="${escapeHTML(project.video.captions)}" srclang="en" label="English" default>` : ''}<a href="${escapeHTML(project.video.src)}">Watch ${title}</a></video>${project.compact ? '' : `<p class="film-privacy"><a href="${escapeHTML(project.video.src)}" target="_blank" rel="noopener noreferrer">Open video</a></p>`}</div>`;
     }
     if (project.youtube) {
         const url = `https://www.youtube.com/watch?v=${escapeHTML(project.youtube)}`;
         const opening = project.youtubeEmbed
             ? `<button type="button" class="film-load" aria-label="Play ${title}">`
             : `<a class="film-load" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${title} on YouTube">`;
-        return `<div class="film-player" ${project.youtubeEmbed ? `data-youtube="${escapeHTML(project.youtube)}" data-film-title="${title}"` : ''}>${opening}<img src="https://i.ytimg.com/vi/${escapeHTML(project.youtube)}/hqdefault.jpg" alt="Preview of ${title}" loading="lazy"><span>▶ &nbsp; ${project.youtubeEmbed ? 'Watch the film' : 'Watch the film on YouTube ↗'}</span>${project.youtubeEmbed ? '</button>' : '</a>'}</div><p class="film-privacy">${project.youtubeEmbed ? 'YouTube loads when you press play.' : 'Watch the original film on YouTube.'}</p>`;
+        return `<div class="film-player" ${project.youtubeEmbed ? `data-youtube="${escapeHTML(project.youtube)}" data-film-title="${title}"` : ''}>${opening}<img src="https://i.ytimg.com/vi/${escapeHTML(project.youtube)}/hqdefault.jpg" alt="Preview of ${title}" loading="lazy"><span>▶ &nbsp; ${project.youtubeEmbed ? 'Watch the film' : 'Watch the film on YouTube'}</span>${project.youtubeEmbed ? '</button>' : '</a>'}</div><p class="film-privacy">${project.youtubeEmbed ? 'YouTube loads when you press play.' : 'Watch the original film on YouTube.'}</p>`;
     }
     if (project.instagramUrl) {
-        return `<a class="reel-link-card" href="${escapeHTML(project.instagramUrl)}" target="_blank" rel="noopener noreferrer"><span class="reel-card-format">${escapeHTML(project.label)}</span><h3 class="reel-card-title">${title}</h3>${project.summary ? `<p>${escapeHTML(project.summary)}</p>` : ''}<span class="reel-card-action">Watch on Instagram ↗</span></a>`;
+        return `<a class="reel-link-card" href="${escapeHTML(project.instagramUrl)}" target="_blank" rel="noopener noreferrer"><span class="reel-card-format">${escapeHTML(project.label)}</span><h3 class="reel-card-title">${title}</h3>${project.summary ? `<p>${escapeHTML(project.summary)}</p>` : ''}<span class="reel-card-action">Watch on Instagram</span></a>`;
     }
     return '';
 }
@@ -47,7 +47,7 @@ function projectMedia(project) {
 function shortFilmCard(project) {
     const title = escapeHTML(project.title);
     return `<article class="short-film-card" data-category="content" id="${escapeHTML(project.id)}">
-      ${projectMedia(project)}<div class="short-film-caption"><h3>${title}</h3><a class="text-link" href="${escapeHTML(project.instagramUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${title} on Instagram">Instagram ↗</a></div></article>`;
+      ${projectMedia(project)}<div class="short-film-caption"><h3>${title}</h3><a class="text-link" href="${escapeHTML(project.instagramUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${title} on Instagram">Instagram</a></div></article>`;
 }
 // ponytail: one native dialog per photo story; reuse its ordered image data.
 function storyImage(image, sizes, lazy = false) {
@@ -64,7 +64,7 @@ function renderPhotoStory(project) {
         <p class="eyebrow">${escapeHTML(project.label)}</p>
         <h3 id="${id}-title">${title}</h3>
         <p class="photo-story-summary">${escapeHTML(project.summary)}</p>
-        <button class="text-link" type="button" data-open-story aria-haspopup="dialog">Open photo story ↗</button>
+        <button class="text-link" type="button" data-open-story aria-haspopup="dialog">Open photo story</button>
       </div>
       <button class="photo-story-cover" type="button" data-open-story aria-haspopup="dialog" aria-label="Open photo story: ${title}">
         ${storyImage(project.images[0], '(max-width: 767px) 90vw, 55vw')}
@@ -78,7 +78,7 @@ function renderPhotoStory(project) {
           <template>${project.images.map((image, index) => `<figure>${storyImage(image, `(max-width: 767px) 90vw, ${index % 3 === 0 ? '38vw' : '30vw'}`, index >= 3)}</figure>`).join('')}</template>
         </div>
         <footer class="photo-story-footer">
-          <a class="text-link photo-story-archive" href="${escapeHTML(project.link)}">${escapeHTML(project.linkLabel)} ↗</a>
+          <a class="text-link photo-story-archive" href="${escapeHTML(project.link)}">${escapeHTML(project.linkLabel)}</a>
           <span class="eyebrow">${project.images.length} frames</span>
         </footer>
       </dialog>
@@ -101,7 +101,7 @@ function renderProject(project, index) {
       ${project.images.length ? `<div class="project-images images-${project.images.length}">${project.images.map((image, i) => projectImage(image, i, index)).join('')}</div>` : ''}
       ${projectMedia(project)}
       <div class="project-caption"><div><p class="eyebrow">${escapeHTML(project.label)}</p><h3>${escapeHTML(project.title)}</h3></div>
-      ${project.compact ? '' : `<div class="project-copy"><p>${escapeHTML(project.summary)}</p><details><summary>Creative notes &amp; project context</summary><dl><dt>Approach</dt><dd>${escapeHTML(project.approach)}</dd>${project.delivery ? `<dt>Deliverables</dt><dd>${escapeHTML(project.delivery)}</dd>` : ''}</dl></details>${project.link ? `<a class="text-link" href="${escapeHTML(project.link)}">${escapeHTML(project.linkLabel)} ↗</a>` : ''}</div>`}</div></article>`;
+      ${project.compact ? '' : `<div class="project-copy"><p>${escapeHTML(project.summary)}</p><details><summary>Creative notes &amp; project context</summary><dl><dt>Approach</dt><dd>${escapeHTML(project.approach)}</dd>${project.delivery ? `<dt>Deliverables</dt><dd>${escapeHTML(project.delivery)}</dd>` : ''}</dl></details>${project.link ? `<a class="text-link" href="${escapeHTML(project.link)}">${escapeHTML(project.linkLabel)}</a>` : ''}</div>`}</div></article>`;
 }
 const verticalFilms = portfolioProjects.filter(project => project.format === 'vertical');
 projectContainer.innerHTML = portfolioProjects.map((project, index) => {

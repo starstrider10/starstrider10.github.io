@@ -19,6 +19,25 @@ let currentModel = "";
 let slideshowInterval = null;
 let isSlideshowActive = false;
 let archiveMotionPaused = false;
+// ponytail: broad buttons own navigation; menu contains only current group's subdivisions.
+const archiveGroups = {
+    prints: [['prints', 'All selected photographs'], ['prints:alpine', 'Alpine & wilderness'], ['prints:urban', 'City & street'], ['prints:wildlife', 'Wildlife'], ['prints:travel', 'Travel']],
+    portraiture: [['portraiture', 'All portraits'], ['sakura', 'Sakura']],
+    adventure: [['adventure', 'All adventures'], ['backpacking', 'Backpacking & travel'], ['outdoors', 'Outdoors']],
+    all: [['all', 'Full archive']]
+};
+function archiveCategory(category) { return category === 'street' ? 'prints:urban' : category; }
+function syncArchiveControls(category) {
+    const group = category.startsWith('prints') ? 'prints' : ['portraiture', 'sakura'].includes(category) ? 'portraiture' : ['adventure', 'backpacking', 'outdoors'].includes(category) ? 'adventure' : 'all';
+    const menu = document.getElementById('gallery-category');
+    menu.replaceChildren(...archiveGroups[group].map(([value, label]) => {
+        const option = document.createElement('option');
+        option.value = value; option.textContent = label;
+        return option;
+    }));
+    menu.value = category;
+    menu.parentElement.hidden = group === 'all';
+}
 const galleryMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const archiveMotionButton = document.getElementById('archive-motion-toggle');
 // ponytail: retain drifting archive, with an explicit pause control.
@@ -48,6 +67,8 @@ function optimizeUrl(url, width = 1000) {
 }
 
 function renderGallery(category = 'all') {
+    category = archiveCategory(category);
+    syncArchiveControls(category);
     try {
         const container = document.getElementById('gallery-container');
         container.querySelectorAll('*').forEach(item => item._tl?.kill());
@@ -126,7 +147,8 @@ function renderGallery(category = 'all') {
                 return;
             }
 
-            if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches || assets.length < 4) {
+                archiveMotionButton.hidden = true;
                 const grid = document.createElement('div');
                 grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6';
                 assets.forEach((photo, index) => {
@@ -147,7 +169,7 @@ function renderGallery(category = 'all') {
             }
 
             const archiveSection = document.createElement('section');
-            archiveSection.className = 'relative h-[100vh] w-full mt-4 mb-32 overflow-hidden bg-[#F9F9FB] border-y border-[#6E727A]/20';
+            archiveSection.className = 'archive-stream relative w-full mt-4 overflow-hidden border-y border-[#6E727A]/20';
             archiveSection.innerHTML = `
                 <div class="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
                     <h2 class="text-[12vw] font-serif text-[#121212]/[0.04] uppercase tracking-tighter">${category === 'all' ? 'Archives' : category}</h2>
@@ -159,14 +181,16 @@ function renderGallery(category = 'all') {
 
             let focusedItem = null;
 
+            const isMobile = window.innerWidth < 768;
+            const laneCount = 3;
+            const screenWidth = archive.clientWidth;
+            archiveSection.style.setProperty('--archive-lanes', laneCount);
             assets.forEach((p, i) => {
                 const item = document.createElement('div');
-                const isMobile = window.innerWidth < 768;
-                const laneCount = isMobile ? 3 : 4;
                 const lane = i % laneCount;
-                const topPos = isMobile ? (10 + (lane * 35)) : (8 + (lane * 22)); 
-                const rotation = (Math.random() - 0.5) * 15;
-                const width = isMobile ? (140 + Math.random() * 50) : (260 + Math.random() * 90);
+                const topPos = ((lane + .5) / laneCount) * 100;
+                const rotation = ((i * 7) % 9) - 4;
+                const width = isMobile ? (170 + (i * 17) % 35) : (270 + (i * 17) % 55);
                 const displayName = p.print_title || getDisplayName(p.public_id, p.folder);
 
                 item.className = 'absolute cursor-pointer z-10';
@@ -175,7 +199,7 @@ function renderGallery(category = 'all') {
                 
                 item.innerHTML = `
                     <div class="w-fit mx-auto relative p-1 md:p-1.5 bg-white shadow-md group overflow-hidden border border-[#6E727A]/30 transition-all duration-700">
-                        <img src="${optimizeUrl(p.url, 600)}" loading="lazy" class="h-auto max-h-[50vh] object-contain transition-all duration-1000 saturate-[0.85] group-hover:saturate-100">
+                        <img src="${optimizeUrl(p.url, 600)}" loading="lazy" class="archive-stream-image h-auto object-contain transition-all duration-1000 saturate-[0.85] group-hover:saturate-100">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-[#121212]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-end pointer-events-none text-center p-4 pb-6">
                             ${p.is_print ? `<span class="text-[6px] md:text-[7px] uppercase tracking-[0.3em] bg-white/20 text-white px-2 py-0.5 mb-1 font-bold font-sans">Selected photograph</span>` : ''}
                             <span class="text-[7px] md:text-[9px] uppercase tracking-[0.4em] text-[#F9F9FB] font-bold mb-1 leading-tight font-sans">${displayName}</span>
@@ -186,27 +210,24 @@ function renderGallery(category = 'all') {
                 
                 archive.appendChild(item);
 
-                const screenWidth = window.innerWidth;
-                const buffer = 600;
-                const totalWidth = screenWidth + (buffer * 2);
-                const duration = isMobile ? (30 + Math.random() * 20) : (60 + Math.random() * 40);
-
-                const initialX = (i / assets.length) * totalWidth - buffer;
-                gsap.set(item, { x: initialX, rotation: rotation });
+                // ponytail: equal spacing and speed per lane prevent random clumps and holes.
+                const buffer = 420;
+                const laneItems = Math.ceil((assets.length - lane) / laneCount);
+                const totalWidth = Math.max(screenWidth + buffer * 2, laneItems * (isMobile ? 190 : 285));
+                const duration = totalWidth / ((isMobile ? 18 : 24) + lane * 2);
+                const initialX = ((Math.floor(i / laneCount) + lane * .27) / laneItems) * totalWidth - buffer;
+                const rightEdge = totalWidth - buffer;
+                gsap.set(item, { x: initialX, yPercent: -50, rotation: rotation });
 
                 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
                 const tl = gsap.timeline({ repeat: reduceMotion ? 0 : -1, paused: reduceMotion || archiveMotionPaused });
-                tl.to(item, {
-                    x: -buffer,
-                    duration: duration * ((initialX + buffer) / totalWidth),
-                    ease: "none"
-                });
-                tl.set(item, { x: screenWidth + buffer });
-                tl.to(item, {
+                // ponytail: repeat only full crossing; initial position is timeline phase.
+                tl.fromTo(item, { x: rightEdge }, {
                     x: -buffer,
                     duration: duration,
                     ease: "none"
                 });
+                tl.progress((rightEdge - initialX) / totalWidth);
 
                 item._tl = tl;
                 item._rotation = rotation;
@@ -226,7 +247,7 @@ function renderGallery(category = 'all') {
                     const rect = archiveSection.getBoundingClientRect();
                     const sectionCenterY = rect.height / 2;
                     const currentItemTop = (topPos / 100) * rect.height;
-                    const targetYOffset = sectionCenterY - currentItemTop - (item.offsetHeight / 2);
+                    const targetYOffset = sectionCenterY - currentItemTop;
 
                     gsap.to(item, { 
                         x: screenWidth / 2, 
@@ -273,7 +294,7 @@ function renderGallery(category = 'all') {
                     ...(galleryData.portraits || []),
                     ...(galleryData.street || [])
                 ];
-                assets = allPhotos.filter(p => p.is_print);
+                assets = allPhotos.filter(p => p.is_print || p.folder === 'street');
                 assets.sort((a, b) => (a.print_order || a.print_tier || 99) - (b.print_order || b.print_tier || 99));
             } else if (category.startsWith('prints:')) {
                 const subColl = category.split(':')[1];
@@ -283,7 +304,7 @@ function renderGallery(category = 'all') {
                     ...(galleryData.portraits || []),
                     ...(galleryData.street || [])
                 ];
-                assets = allPhotos.filter(p => p.is_print && p.print_collection === subColl);
+                assets = allPhotos.filter(p => (p.is_print && p.print_collection === subColl) || (subColl === 'urban' && p.folder === 'street'));
                 assets.sort((a, b) => (a.print_order || a.print_tier || 99) - (b.print_order || b.print_tier || 99));
             } else if (category === 'adventure') {
                 assets = [...(galleryData['adventure/backpacking'] || []), ...(galleryData['adventure/outdoors'] || [])];
@@ -395,12 +416,13 @@ function renderGallery(category = 'all') {
         document.getElementById('gallery-status').textContent = 'Collection could not load. Please try another collection.';
     } finally {
         const count = document.querySelectorAll('#gallery-container img').length;
-        if (count) document.getElementById('gallery-status').textContent = `${count} ${['portraiture', 'sakura'].includes(category) ? 'series' : 'photographs'} shown.`;
+        if (count) document.getElementById('gallery-status').textContent = `${count} ${['portraiture', 'sakura'].includes(category) ? 'series' : count === 1 ? 'photograph' : 'photographs'} shown.`;
         else if (!document.getElementById('gallery-status').textContent.includes('could not load')) document.getElementById('gallery-status').textContent = 'No photographs in this collection.';
     }
 }
 
 function filterGallery(category) {
+    category = archiveCategory(category);
     const collection = document.getElementById('gallery-category');
     if (collection) collection.value = category;
     const url = new URL(location.href);
@@ -435,7 +457,7 @@ function toggleRoomView() {
         if (stdView) stdView.classList.add('hidden');
         if (roomView) roomView.classList.remove('hidden');
         if (toggleBtn) {
-            toggleBtn.innerHTML = `🔍 Full Photo View`;
+            toggleBtn.innerHTML = `Full photo view`;
             toggleBtn.classList.add('bg-white', 'text-[#121212]');
         }
         updateRoomScale();
@@ -443,7 +465,7 @@ function toggleRoomView() {
         if (stdView) stdView.classList.remove('hidden');
         if (roomView) roomView.classList.add('hidden');
         if (toggleBtn) {
-            toggleBtn.innerHTML = `🖼️ Preview on Wall`;
+            toggleBtn.innerHTML = `Preview on wall`;
             toggleBtn.classList.remove('bg-white', 'text-[#121212]');
         }
     }
@@ -681,11 +703,12 @@ document.addEventListener('keydown', (e) => {
     const modal = document.getElementById('album-modal');
     if (modal && modal.classList.contains('hidden')) return;
 
+    // ponytail: Escape closes viewer from every control, including display selector.
+    if (e.key === 'Escape') { closeModal(); return; }
     if (e.target.matches('input, select, textarea')) return;
     if ((e.key === ' ' || e.code === 'Space') && e.target.closest('button, a, summary')) return;
     if (e.key === 'ArrowRight') nextPhoto();
     else if (e.key === 'ArrowLeft') prevPhoto();
-    else if (e.key === 'Escape') closeModal();
     else if (e.key === ' ' || e.code === 'Space' || e.key === 'p' || e.key === 'P') {
         e.preventDefault();
         toggleSlideshow();

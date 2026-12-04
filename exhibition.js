@@ -60,13 +60,13 @@
       ], {duration: 520, delay: index === originIndex ? 0 : 35 + index * 28, easing: 'cubic-bezier(.2,.72,.25,1)', fill: 'backwards'}));
     });
   }
-  let manualPause = false, touchPause = false, focusPause = false;
+  let manualPause = false, touchPause = false, focusPause = false, touchLane = null;
   let introPlaying = false;
   const previews = new Map();
   const blocked = new WeakSet();
   function stopPreviews() { previews.forEach((_, video) => video.pause()); }
   function updatePreviews() {
-    if (reduce.matches || introPlaying || manualPause || document.hidden || dialog.open) {
+    if (reduce.matches || introPlaying || manualPause || document.hidden || (dialog.open && (!home || isFilm(current)))) {
       stopPreviews();
       return;
     }
@@ -104,7 +104,8 @@
     stopFullFilm(); clearReveal();
     const title = dialog.querySelector('h2');
     title.textContent = current.title;
-    title.classList.toggle('visually-hidden', story && !current.sequence);
+    // ponytail: personal portraits stay image-led; retain dialog's accessible name.
+    title.classList.toggle('visually-hidden', current.category === 'portraits');
     body.classList.toggle('viewer-story', story);
     body.classList.toggle('viewer-mixed', Boolean(story && current.sequence));
     body.classList.toggle('viewer-event', story && current.category === 'events');
@@ -124,9 +125,9 @@
         body.append(video); video.play().catch(() => {});
         video.addEventListener('error', () => { const p = document.createElement('p'); p.textContent = 'Video unavailable. Use original link below.'; body.append(p); }, {once: true});
       } else {
-        body.innerHTML = `<div class="viewer-external">${imageTag({src: poster(current), alt: `Preview of ${current.title}`, width: 480, height: 360}, '80vw')}<a href="https://www.youtube.com/watch?v=${esc(current.youtube)}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>`;
+        body.innerHTML = `<div class="viewer-external">${imageTag({src: poster(current), alt: `Preview of ${current.title}`, width: 480, height: 360}, '80vw')}<a href="https://www.youtube.com/watch?v=${esc(current.youtube)}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>`;
       }
-      if (current.instagramUrl) footer.innerHTML = `<a href="${esc(current.instagramUrl)}" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>`;
+      if (current.instagramUrl) footer.innerHTML = `<a href="${esc(current.instagramUrl)}" target="_blank" rel="noopener noreferrer">Watch on Instagram</a>`;
     } else if (story) {
       // ponytail: numbers reference existing stills in the ordered media sequence.
       body.innerHTML = (current.sequence || current.images).map((item, i) => {
@@ -136,11 +137,11 @@
       body.querySelectorAll('video').forEach(video => video.addEventListener('play', () => {
         body.querySelectorAll('video').forEach(other => { if (other !== video) other.pause(); });
       }));
-      if (current.link) footer.innerHTML = `<a href="${esc(current.link)}">${esc(current.linkLabel || 'Archive')} ↗</a>`;
+      if (current.link) footer.innerHTML = `<a href="${esc(current.link)}">${esc(current.linkLabel || 'Archive')}</a>`;
     } else {
       body.innerHTML = imageTag(current.images[frame], '90vw');
-      footer.innerHTML = '<button type="button" data-prev aria-label="Previous photograph">← Previous</button><button type="button" data-next aria-label="Next photograph">Next →</button>';
-      if (current.images.length > 1) footer.innerHTML += '<button type="button" data-story>Open photo story ↗</button>';
+      footer.innerHTML = '<button type="button" data-prev aria-label="Previous photograph"> Previous</button><button type="button" data-next aria-label="Next photograph">Next</button>';
+      if (current.images.length > 1) footer.innerHTML += '<button type="button" data-story>Open photo story</button>';
       footer.querySelector('[data-prev]').onclick = () => step(-1);
       footer.querySelector('[data-next]').onclick = () => step(1);
       footer.querySelector('[data-story]')?.addEventListener('click', () => {
@@ -178,6 +179,7 @@
     const origin = (thumbnail || button).getBoundingClientRect();
     stopPreviews(); dialog.showModal(); paintViewer(); dialog.scrollTop = 0;
     close.focus({preventScroll:true});
+    updatePreviews();
     const image = body.querySelector('img');
     if (story) flyOpen(origin, thumbnail?.currentSrc);
     else if (spotlight && !reduce.matches && image?.animate) {
@@ -201,7 +203,7 @@
       event.preventDefault(); step(event.key === 'ArrowLeft' ? -1 : 1);
     }
   });
-  document.addEventListener('click', event => { const button = event.target.closest('.exhibit-tile'); if (button) open(button); });
+  document.addEventListener('click', event => { const button = event.target.closest('.exhibit-tile[data-project]'); if (button) open(button); });
   // ponytail: media errors retain accessible button labels and original project links.
   document.addEventListener('error', event => {
     if (event.target.tagName === 'IMG') { event.target.alt ||= 'Image unavailable'; event.target.style.minHeight = '100px'; }
@@ -209,17 +211,20 @@
 
   const lanePositions = [];
   let lastTime = 0, tickID;
-  function drifting() { return home && !reduce.matches && !introPlaying && !manualPause && !touchPause && !focusPause && !document.hidden && !dialog.open; }
+  function drifting() { return home && !reduce.matches && !introPlaying && !manualPause && !document.hidden; }
   function tick(time) {
     if (drifting()) {
       const delta = Math.min((time-lastTime)/1000, .05);
       lanePositions.forEach((state, i) => {
         const lane = state.lane;
-        const max = lane.scrollWidth - lane.clientWidth;
-        if (max <= 0) return;
-        state.x += delta * (i % 2 ? 12 : 16) * state.direction;
-        if (state.x >= max) { state.x = max; state.direction = -1; }
-        if (state.x <= 0) { state.x = 0; state.direction = 1; }
+        if (!state.steps.some(step => step > 0) || (touchPause && lane === touchLane) || (focusPause && lane.contains(document.activeElement))) return;
+        state.x += delta * (i % 2 ? 12 : 16);
+        // ponytail: recycle actual buttons after they exit; no bounce or focus-losing rebuild.
+        while (state.steps.length && state.x >= state.steps[0]) {
+          state.x -= state.steps[0];
+          state.steps.push(state.steps.shift());
+          lane.append(lane.firstElementChild);
+        }
         lane.scrollLeft = state.x;
       });
     }
@@ -230,12 +235,33 @@
     document.body.classList.toggle('static-exhibition', reduce.matches);
     for (let row = 0; row < selection.length / 4; row++) {
       const lane = document.createElement('div'); lane.className = 'exhibit-lane';
-      const group = selection.slice(row * 4, row * 4 + 4);
-      lane.innerHTML = group.map((item, i) => tile(item.project, item.index, i >= 2)).join('');
+      const available = mobile.matches ? selection.slice(0, 8) : selection;
+      const offset = (row * 4) % available.length;
+      const group = available.slice(offset).concat(available.slice(0, offset));
+      lane.innerHTML = group.map((item, i) => {
+        const markup = tile(item.project, item.index, i >= 2);
+        return i >= 4 ? markup.replace('<button', '<button data-flow-copy') : markup;
+      }).join('');
       home.append(lane);
-      const state = {lane, x: row % 2 ? Math.min(mobile.matches ? 18 : 52, lane.scrollWidth - lane.clientWidth) : 0, direction: row % 2 ? -1 : 1};
-      lanePositions.push(state); lane.scrollLeft = state.x;
-      lane.addEventListener('scroll', () => { if (!drifting()) state.x = lane.scrollLeft; }, {passive:true});
+      const state = {lane, x: 0, steps: []};
+      function measure() {
+        if (!lane.clientWidth) { state.steps = []; return; }
+        const gap = parseFloat(getComputedStyle(lane).columnGap) || 0;
+        const widest = Math.max(...[...lane.children].map(item => item.offsetWidth));
+        // ponytail: enough repeated media to cover wide screens, using cached image requests.
+        while (!reduce.matches && lane.scrollWidth < lane.clientWidth + widest + 160 && lane.children.length < 40) {
+          lane.insertAdjacentHTML('beforeend', group.map(item => tile(item.project, item.index, true).replace('<button', '<button data-flow-copy')).join(''));
+        }
+        state.steps = [...lane.children].map(item => item.offsetWidth + gap);
+        state.x = lane.scrollLeft;
+      }
+      measure();
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(lane);
+      reduce.addEventListener('change', measure);
+      lanePositions.push(state);
+      lane.addEventListener('scroll', () => {
+        if (!drifting() || (touchPause && lane === touchLane) || (focusPause && lane.contains(document.activeElement))) state.x = lane.scrollLeft;
+      }, {passive:true});
     }
     observePreviews();
     motionControl.hidden = reduce.matches;
@@ -335,7 +361,7 @@
   if (home) {
     playIntro();
     renderHome();
-    home.addEventListener('touchstart', () => { touchPause = true; }, {passive:true});
+    home.addEventListener('touchstart', event => { touchPause = true; touchLane = event.target.closest('.exhibit-lane'); }, {passive:true});
     home.addEventListener('touchend', () => { touchPause = false; }, {passive:true});
     home.addEventListener('focusin', event => {
       focusPause = event.target.matches(':focus-visible');
@@ -349,7 +375,12 @@
     const categories = {portraits:'Portraits', events:'Events', adventures:'Adventures'};
     const card = (project, index = 0) => {
       const film = isFilm(project);
-      return `<article class="project-cover${project.youtube ? ' is-wide' : ''}" ${index === 0 ? `id="${project.id}"` : ''} data-category="${film ? 'film' : project.category}">${tile(project, project.coverIndex ?? index)}</article>`;
+      // ponytail: single-frame projects link to fuller archive instead of repeating cover in dialog.
+      const cover = project.archiveOnly
+        ? `<a class="exhibit-tile" href="${esc(project.link)}" aria-label="${esc(project.title)} — explore outdoor archive">${imageTag(project.images[project.coverIndex ?? 0], '(max-width:767px) 90vw, 65vw')}</a>`
+        : tile(project, project.coverIndex ?? index);
+      const caption = project.category === 'portraits' ? '' : `<div class="project-caption"><h3>${esc(project.title)}</h3>${project.summary ? `<p>${esc(project.summary)}</p>` : ''}</div>`;
+      return `<article class="project-cover${project.youtube ? ' is-wide' : ''}" ${index === 0 ? `id="${project.id}"` : ''} data-category="${film ? 'film' : project.category}">${cover}${caption}</article>`;
     };
     const collections = Object.entries(categories).map(([key, label]) => {
       const works = portfolioProjects.filter(project => project.category === key);
@@ -387,7 +418,7 @@
       });
       document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === tab)));
       const count = [...projects.querySelectorAll('.project-cover[id]')].filter(item => !item.closest('[hidden]')).length;
-      document.getElementById('work-status').textContent = `${count} projects shown`;
+      document.getElementById('work-status').textContent = `${count} ${count === 1 ? 'project' : 'projects'} shown`;
       updatePreviews();
       if (update) {
         const url = new URL(location.href);
@@ -424,7 +455,7 @@
     // ponytail: one timer for selected covers; load only visible cards, keep native framing.
     setInterval(() => {
       if (reduce.matches || manualPause || document.hidden || dialog.open) return;
-      projects.querySelectorAll('.exhibit-tile').forEach(async button => {
+      projects.querySelectorAll('.exhibit-tile[data-project]').forEach(async button => {
         const project = lookup(button.dataset.project);
         const choices = project.coverIndices;
         if (!choices || button.closest('[hidden]') || button.contains(document.activeElement)) return;
@@ -456,7 +487,10 @@
     updatePreviews();
   };
   reduce.addEventListener('change', () => {
-    if (reduce.matches) finishIntro?.(true);
+    if (reduce.matches) {
+      finishIntro?.(true);
+      if (document.activeElement?.hasAttribute('data-flow-copy')) document.querySelector('.site-brand')?.focus();
+    }
     clearReveal(); stopPreviews();
     document.querySelectorAll('[data-preview]').forEach(v => { v.removeAttribute('src'); v.load(); });
     if (home) {

@@ -5,12 +5,6 @@ const portfolioProjects = [
     "id": "nicole",
     "category": "portraits",
     "title": "Nicole",
-    "cover": {
-      "src": "assets/portrait-projects/nicole-wide-walk.jpg",
-      "alt": "Nicole walking away along a path beside tall reeds",
-      "width": 1280,
-      "height": 720
-    },
     "sequence": [
       {
         "clip": "assets/portrait-projects/nicole-wide-walk.mp4",
@@ -38,7 +32,8 @@ const portfolioProjects = [
         "width": 1440,
         "height": 960
       }
-    ]
+    ],
+    "coverIndex": 0
   },
   {
     "id": "christie",
@@ -130,7 +125,7 @@ const portfolioProjects = [
     "label": "Photo story / Sakura",
     "photoStory": true,
     "title": "A Portrait of Spring",
-    "coverIndex": 2,
+    "coverIndex": 0,
     "year": "2025",
     "summary": "Cherry blossoms connect a close portrait of Anabel to a wider sense of place.",
     "images": [
@@ -155,6 +150,50 @@ const portfolioProjects = [
     ],
     "link": "gallery.html?filter=sakura",
     "linkLabel": "View the Sakura series"
+  },
+  {
+    "id": "caleb",
+    "category": "portraits",
+    "title": "Caleb",
+    "coverIndex": 3,
+    "images": [
+      {
+        "src": "assets/portrait-projects/caleb-leo01312-1440.webp",
+        "alt": "Caleb seated in a sunlit room beside plants and window blinds",
+        "width": 1440,
+        "height": 962
+      },
+      {
+        "src": "assets/portrait-projects/caleb-leo01280-1440.webp",
+        "alt": "Caleb making coffee beside a warm lamp and wall prints",
+        "width": 1440,
+        "height": 962
+      },
+      {
+        "src": "assets/portrait-projects/caleb-leo01278-1440.webp",
+        "alt": "Coffee equipment and a glowing lamp, framed over Caleb’s shoulder",
+        "width": 1440,
+        "height": 2156
+      },
+      {
+        "src": "assets/portrait-projects/caleb-leo01296-1440.webp",
+        "alt": "Caleb pouring from a metal pitcher into a cup beside the window",
+        "width": 1440,
+        "height": 2156
+      },
+      {
+        "src": "assets/portrait-projects/caleb-leo01306-1440.webp",
+        "alt": "Caleb in profile beside a cup, with sunlight across his face",
+        "width": 1440,
+        "height": 962
+      },
+      {
+        "src": "assets/portrait-projects/caleb-leo01335-1440.webp",
+        "alt": "A cup and open notebook on a wooden table striped with sunlight",
+        "width": 1440,
+        "height": 962
+      }
+    ]
   },
   {
     "id": "outdoor-portraits",
@@ -213,7 +252,7 @@ const portfolioProjects = [
   {
     "id": "wiux-panel",
     "category": "events",
-    "title": "Women in UX \u2014 UX Role Possibilities Panel",
+    "title": "Women in UX — UX Role Possibilities Panel",
     "coverIndex": 2,
     "coverIndices": [2, 4, 5],
     "images": [
@@ -265,12 +304,13 @@ const portfolioProjects = [
         "width": 1440,
         "height": 960
       }
-    ]
+    ],
+    "summary": "Panelists and attendees explore UX careers, from the discussion to conversations afterward."
   },
   {
     "id": "women-in-ux",
     "category": "events",
-    "title": "Women in UX",
+    "title": "Women in UX — Vibe-Coding Portfolios",
     "coverIndex": 1,
     "coverIndices": [1, 2],
     "images": [
@@ -316,7 +356,8 @@ const portfolioProjects = [
         "width": 1440,
         "height": 960
       }
-    ]
+    ],
+    "summary": "A live portfolio-building demo, audience reactions, and conversations around the room."
   },
   {
     "id": "figma-event",
@@ -379,14 +420,15 @@ const portfolioProjects = [
         "width": 1440,
         "height": 960
       }
-    ]
+    ],
+    "summary": "Shared tables, hands-on work, and small moments of collaboration."
   },
   {
     "id": "life-outdoors",
     "category": "adventures",
     "label": "Lifestyle / Personal outdoor photography",
-    "title": "Life beyond the everyday.",
-    "summary": "A personal outdoor series: alpine landscape, movement and a sense of scale.",
+    "title": "Mt. Ruth",
+    "summary": "An alpine ascent, with more outdoor photographs in the archive.",
     "approach": "Landscape, movement and scale — a visual reference for outdoor lifestyle stories.",
     "images": [
       {
@@ -396,14 +438,14 @@ const portfolioProjects = [
     ],
     "link": "gallery.html?filter=outdoors",
     "linkLabel": "Explore the outdoor archive",
-    "reviewNote": "Local review note: add an approved event project, brief and delivered image set before publication."
+    "archiveOnly": true
   },
   {
     "id": "the-life-i-promised",
     "category": "content",
     "label": "Featured short film / Two Lives, Part 2",
     "title": "The Life I Promised Myself",
-    "summary": "What happens when you come face to face with the life you once promised yourself?",
+    "summary": "A personal short about meeting the life you once promised yourself.",
     "images": [],
     "instagramUrl": "https://www.instagram.com/reel/Dffx2Dqv0LU/",
     "video": {
@@ -482,7 +524,7 @@ const portfolioProjects = [
     "category": "content",
     "label": "Short-Form / Personal film · approximately 1 minute",
     "title": "A minute of storytelling.",
-    "summary": "“I’m a UW Student trapped in a productivity cult. So I learned a useless skill.” A personal film by Leo Fan, selected by Leo as a short introduction to his filmmaking.",
+    "summary": "A UW student learns a useless skill to step outside a productivity cult.",
     "approach": "Personal storytelling in a concise film format.",
     "delivery": "One personal YouTube film, approximately one minute as described by Leo.",
     "images": [],

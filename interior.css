@@ -229,3 +229,8 @@ html:has(.photo-story-dialog[open]) { overflow: hidden; scrollbar-gutter: stable
 /* ponytail: Instagram link serves as full playback until the film file is supplied. */
 .reel-feature .reel-link-card { aspect-ratio: auto; max-width: none; gap: 16px; }
 .reel-feature .reel-card-title { margin: 0; }
+
+/* ponytail: compact Archive canvas; row centers and native framing share one height. */
+.archive-stream { --archive-height: clamp(560px, 78svh, 820px); height: var(--archive-height); margin-bottom: 36px; background: var(--porcelain); }
+.archive-stream-image { max-height: calc((var(--archive-height) - 90px) / var(--archive-lanes)); }
+@media (max-width: 767px) { .archive-stream { --archive-height: clamp(480px, 74svh, 620px); } }

@@ -1,6 +1,49 @@
 # Story of Leo — Roadmap
 
-Updated: 2026-11-24. Owner authorized publishing current updates and new WIUX panel gallery.
+Updated: 2026-12-03. Owner requested publishing pending changes and supplied new portrait folder. Current release includes November cleanup and Caleb gallery; verify Pages deployment after push.
+
+## December 3 release preparation
+
+- Added Caleb as fifth image-only Portraits project. Six supplied photographs, no visible name/caption. Cover: LEO01296, pouring coffee.
+- Ordered story: LEO01312 (sunlit room), LEO01280 (coffee preparation), LEO01278 (lamp/equipment detail), LEO01296 (pouring), LEO01306 (profile), LEO01335 (cup/notebook detail).
+- Created 480/960/1440px WebP derivatives (18 files, approximately 1.45 MiB combined); originals untouched. Existing renderer, expanding gallery and lazy loading reused.
+- Fresh checks: 10 site checks and 8 motion tests pass; diff whitespace clean. Caleb desktop/mobile gallery opens with all six photographs, natural framing and no mobile overflow; Escape restores exact opener. Portrait names/descriptions remain visually absent.
+- Publishing includes existing continuous Home flow, compact Archive, stacked regular-weight navigation, About copy/social growth, footer cleanup, named event/film projects and Services improvements. Unused Aero experiments and local review outputs excluded.
+- Release evidence: local `outputs/release-2026-12-03/`. Next action after push: confirm matching GitHub Pages run succeeds and verify public Caleb gallery/media and updated About.
+
+## November 29 audit cleanup — ready for local review
+
+- About placeholders replaced with concise draft copy using confirmed Seattle/UW/photography/film background. Owner should review personal perspective wording, especially “the life I want to build” and “Photography gives me a way to pay attention.”
+- Unavailable shop and private practice utility removed from public footers; `practice.html` remains accessible directly.
+- Latest owner direction: personal portrait cards and galleries show no visible names or descriptions. Accessible labels retained. Event, adventure and film captions remain. Nicole uses over-shoulder still; Sakura uses close portrait; neither rotates. Event cover rotation retained.
+- Women in UX projects distinguished as owner-confirmed “Vibe-Coding Portfolios” and existing “UX Role Possibilities Panel.”
+- Mt. Ruth has only one verified supplied/catalog image; cover now links directly to outdoor Archive. Need approach, partner/action, terrain detail and summit/descent frames from same outing before creating fuller story.
+- Archive buttons handle broad browsing; menu shows current category's subdivisions only. Street joins City & street and full archive. Singular status labels corrected. Escape works from display selector after closing transition.
+- Home has clearer Enter action, darker sunset veil and Contact. Services has inquiry near top and after packages, sentence case package names/details, and relevant portfolio links. Existing prices and terms retained.
+- Existing 10 site checks, 8 motion checks and diff check pass. Browser reviewed desktop and 390px mobile navigation, categories, photo/mixed galleries, Escape/focus return, scroll return (364.5px), muted previews and native full-film playback. Reduced-motion lifecycle tested automatically and source reviewed; OS preference not toggled. Mail destinations checked; no email sent.
+- Review notes and screenshots: `outputs/cleanup-2026-11-29/review.md`. Local server: `http://127.0.0.1:8766/`. Next: owner review copy/backdrop and approve exact release; no publishing performed.
+
+## November 29 navigation polish — local draft
+
+Removed decorative arrows from main pages and gallery controls. Shared navigation now uses regular weight, with all five links beneath LEO FAN on desktop and mobile. Verified About and Home layout, including 320px mobile width without horizontal overflow. Desktop/mobile captures: `outputs/masthead-review/`. Existing 10 site checks, 8 motion checks and diff whitespace check passed. About copy remains three placeholders; next step is owner review of the masthead and a decision on personal stories for About. No publishing performed.
+
+## November 28 review — next actions
+
+1. Review dated Instagram metrics and profile links now added to About. Owner confirmed screenshot belongs to Instagram @leo.inframe. Connected profiles verified today through Metricool: Instagram/TikTok `leo.inframe`, YouTube channel `UCnCJHFg2T2L0UHBdC-1fXsw`. TikTok remains a separate profile link; no TikTok metrics claimed.
+2. Finish About's three existing copy placeholders. Send rough personal introduction, what draws you to subjects, and what you want viewers to feel.
+3. Expand Adventures first: currently one photograph. Supply 2–3 coherent shoots with 6–12 distinct frames each, plus preferred order and cover.
+4. Deepen portrait stories: Nicole currently has two stills/two clips; Christie five stills, Isabella six, Anabel three. Add Kaua when ready. Prefer wide scene, gesture/action, close portrait, quiet detail and candid reaction over near-duplicates.
+5. Add strongest new films with title, master file, poster preference, original social link and confirmed credits. Date and attribute any per-film stats; distinguish personal work from commissions.
+6. Finish release review: continuous Home flow and compact Archive remain local changes. Check mobile selection, keyboard return, media loading and reduced motion before approving publication.
+7. Confirm shop readiness and included print fulfillment before treating shop link/print benefits as ready to buy. Reconcile outdated README and historical release notes.
+
+### Social section prepared locally
+
+About now contains verified direct Instagram, TikTok and YouTube links; Services links to that section. Homepage stays image-first. No social embeds, tracking or automatic analytics integration added.
+
+Compact Instagram growth box highlights +471.4% follower growth and +6,390.4% views growth. Social profiles use accessible inline icons. Source screenshot records: 5,153,793 views; 10,714 followers at snapshot; +8,660 net followers; +6,390.4% views and +471.4% followers versus October 28. Displayed dashboard period October 29–November 27, 2026. Snapshot values are historical, not live counters. Percentage baselines are not assumed to match net-followers calculation.
+
+Still useful: whether traffic includes paid distribution; 2–3 strongest post links with dated results if per-project proof desired. Keep clients, causal results, unique reach and service outcomes unclaimed unless supported.
 
 ## Current direction
 

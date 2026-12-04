@@ -57,7 +57,8 @@ class SiteChecks(unittest.TestCase):
     def test_personal_site_with_external_business_links(self):
         for name in ['index.html','portfolio.html','gallery.html','about.html']:
             page = (ROOT / name).read_text()
-            if name != 'index.html': self.assertIn('https://shop.storyofleo.com/', page)
+            self.assertNotIn('https://shop.storyofleo.com/', page)
+            self.assertNotIn('href="practice.html"', page)
             self.assertNotIn('cart-drawer', page)
             self.assertNotIn('inquiry-form', page)
             self.assertNotIn('$325', page)
@@ -69,7 +70,7 @@ class SiteChecks(unittest.TestCase):
             self.assertIn(rate, archived)
         self.assertIn('photo', gallery)
         packages = (ROOT / 'services.html').read_text()
-        for text in ['$325','$450','$650','$950+','from $600','from $250/hour','35 Hand-Edited High-Res Files','Personal Print Rights Included']:
+        for text in ['$325','$450','$650','$950+','from $600','from $250/hour','35 hand-edited high-resolution files','Personal print rights included']:
             self.assertIn(text, packages)
         self.assertIn('id="investment"', packages)
 
@@ -104,7 +105,9 @@ class SiteChecks(unittest.TestCase):
         about = (ROOT / 'about.html').read_text()
         self.assertNotIn('Welcome', about)
         self.assertNotIn('blue planet', about)
-        self.assertEqual(about.count('class="placeholder-label"'), 3)
+        self.assertNotIn('Placeholder /', about)
+        self.assertNotIn('[Your introduction]', about)
+        self.assertIn('University of Washington student', about)
         self.assertNotIn('photo-collage', about)
         self.assertNotIn('about-leo-lake', about)
         self.assertNotIn('about-leo-guitar', about)
@@ -135,19 +138,28 @@ class SiteChecks(unittest.TestCase):
             ['node', '-e', script + '\nconsole.log(JSON.stringify({portfolioProjects, homeSelection}));'],
             cwd=ROOT))
         projects = {p['id']: p for p in data['portfolioProjects']}
-        self.assertEqual(len(projects), 15)
+        self.assertEqual(len(projects), 16)
         self.assertEqual(sum(p['category'] == 'content' for p in projects.values()), 6)
         self.assertEqual(projects['life-outdoors']['category'], 'adventures')
         self.assertEqual(projects['outdoor-portraits']['category'], 'archive')
         self.assertEqual([p['id'] for p in projects.values() if p['category'] == 'portraits'],
-                         ['nicole', 'christie', 'isabella', 'spring-portraits'])
+                         ['nicole', 'christie', 'isabella', 'spring-portraits', 'caleb'])
         for project in projects.values():
             if project['category'] != 'content':
                 continue
             preview = project.get('video') or project['preview']
             for asset in [preview['poster'], preview.get('preview') or preview['src']]:
                 self.assertTrue((ROOT / asset).is_file(), asset)
+        self.assertEqual(len(projects['caleb']['images']), 6)
+        self.assertEqual(projects['caleb']['coverIndex'], 3)
         self.assertEqual(len(projects['spring-portraits']['images']), 3)
+        self.assertEqual(projects['spring-portraits']['coverIndex'], 0)
+        self.assertEqual(projects['nicole']['coverIndex'], 0)
+        self.assertNotIn('cover', projects['nicole'])
+        for key in ['nicole', 'spring-portraits']:
+            self.assertNotIn('coverIndices', projects[key])
+        self.assertTrue(projects['life-outdoors']['archiveOnly'])
+        self.assertEqual(projects['women-in-ux']['title'], 'Women in UX — Vibe-Coding Portfolios')
         self.assertEqual(len(projects['wiux-panel']['images']), 8)
         self.assertEqual(projects['wiux-panel']['coverIndex'], 2)
         self.assertEqual(len(projects['outdoor-portraits']['images']), 7)

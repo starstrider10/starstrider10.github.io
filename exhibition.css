@@ -62,7 +62,8 @@
   letter-spacing: .13em;
   text-transform: uppercase;
 }
-.intro-controls button { min-height: 44px; padding: 4px; border: 0; background: transparent; color: inherit; text-transform: inherit; letter-spacing: inherit; }
+.intro-controls button { min-height: 48px; padding: 12px 18px; border: 1px solid var(--soft-rose); background: var(--porcelain); color: var(--obsidian); font-size: 14px; text-transform: inherit; letter-spacing: .06em; white-space: nowrap; }
+.intro-scroll-hint { font-size: 12px; letter-spacing: .04em; text-transform: none; }
 .intro-track { flex: 1; height: 1px; background: var(--rule-light); }
 .intro-track::before { content: ''; display: block; height: 100%; background: var(--soft-rose); transform: scaleX(var(--progress, 0)); transform-origin: left; }
 .intro-percent { min-width: 4ch; text-align: right; }
@@ -71,11 +72,11 @@
 @keyframes intro-wipe { to { transform: translateY(-101%); } }
 .exhibition-backdrop { position: fixed; inset: 0; z-index: -2; }
 .exhibition-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 56%; }
-.exhibition-backdrop::after { content: ''; position: absolute; inset: 0; background: rgba(24,23,27,.46); }
+.exhibition-backdrop::after { content: ''; position: absolute; inset: 0; background: rgba(16,15,19,.76); }
 .visually-hidden, .exhibition-home .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .exhibition-home .skip-link:focus { position: fixed; z-index: 100; padding: 14px; background: var(--obsidian); }
 #exhibition { padding: 10px 0 62px; display: grid; gap: clamp(10px, 1.4vw, 22px); }
-.exhibit-lane { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 44px); overflow-x: auto; padding: 6px var(--page-gutter); padding-right: 25vw; scrollbar-width: none; overscroll-behavior-x: contain; }
+.exhibit-lane { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 44px); overflow-x: auto; padding: 6px var(--page-gutter); padding-right: var(--page-gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
 .exhibit-lane::-webkit-scrollbar { display: none; }
 .exhibit-tile { position: relative; flex: 0 0 auto; display: block; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; }
 .exhibit-lane .exhibit-tile { height: clamp(155px, 30vh, 345px); aspect-ratio: var(--frame-ratio, 1.5); }
@@ -85,6 +86,7 @@
 .exhibit-tile:focus-visible, .exhibit-dialog :focus-visible, #motion-toggle:focus-visible { outline: 2px solid var(--soft-rose); outline-offset: 6px; }
 .film-symbol { position: absolute; bottom: 10px; left: 10px; padding: 6px 9px; background: rgba(24,23,27,.8); color: var(--porcelain); font-size: 12px; }
 #motion-toggle { position: fixed; right: var(--page-gutter); bottom: 18px; z-index: 5; padding: 12px 18px; border: 1px solid var(--rule-light); color: var(--porcelain); background: var(--obsidian); font: 400 13px var(--font-label); cursor: pointer; }
+.home-contact { position: fixed; left: var(--page-gutter); bottom: 18px; z-index: 5; padding: 12px 18px; border: 1px solid var(--rule-light); background: var(--obsidian); font: 400 14px var(--font-label); }
 body:has(.exhibit-dialog[open]) { overflow: hidden; }
 .exhibit-dialog { position: fixed; inset: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; color: var(--porcelain); background: rgba(24,23,27,.97); font-family: var(--font-body); }
 .exhibit-dialog::backdrop { background: rgba(0,0,0,.65); }
@@ -100,6 +102,7 @@ body:has(.exhibit-dialog[open]) { overflow: hidden; }
 .exhibit-dialog[open]:not(.is-spotlight) { animation: viewer-dim var(--exhibit-reveal) var(--exhibit-ease); }
 @keyframes viewer-dim { from { background-color: rgba(24,23,27,.4); } }
 .exhibit-dialog header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; padding: 16px 4vw; background: var(--obsidian); z-index: 2; }
+.exhibit-dialog header:has(.visually-hidden) { justify-content: flex-end; }
 .exhibit-dialog h2 { font: 500 clamp(16px, 2vw, 23px)/1.4 var(--font-heading); margin: 0; color: inherit; }
 .exhibit-dialog button, .exhibit-dialog a { border: 0; background: none; color: var(--porcelain); padding: 12px; font: 400 14px/1.5 var(--font-label); text-decoration: none; }
 .exhibit-dialog a { text-decoration: underline; text-underline-offset: 5px; }
@@ -127,6 +130,11 @@ body:has(.exhibit-dialog[open]) { overflow: hidden; }
 .photo-grid:has(> :only-child) { columns: 1; width: min(100%, 950px); }
 .film-grid { display: grid; gap: clamp(10px, 1.45vw, 22px); grid-template-columns: repeat(4,minmax(0,1fr)); }
 .project-cover { min-width: 0; scroll-margin-top: 30px; }
+.project-caption { padding: 12px 0 24px; }
+.project-caption h3 { margin: 0; color: inherit; font: 400 clamp(16px, 1.4vw, 21px)/1.4 var(--font-heading); }
+.project-caption p { margin: 8px 0 0; max-width: 48ch; color: var(--text-muted-light); font: 400 14px/1.6 var(--font-body); }
+[data-view="film"] .project-caption p { color: var(--text-muted-dark); }
+.service-examples { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-block: 28px 40px; }
 .project-cover .exhibit-tile { width: 100%; aspect-ratio: var(--frame-ratio); }
 .project-cover[data-category="film"] .exhibit-tile { overflow: hidden; background: var(--obsidian); }
 .project-cover[data-category="film"] .exhibit-tile :is(img,video) { object-fit: cover; }
@@ -149,7 +157,11 @@ body:has(.exhibit-dialog[open]) { overflow: hidden; }
 .static-exhibition #exhibition { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 40px; }
 .static-exhibition .exhibit-lane .exhibit-tile { width: 100%; height: 32vh; }
 @media(max-width:767px) {
-  .exhibition-home .site-nav { min-height: 78px; }
+  .intro-controls { display: grid; grid-template-columns: auto 1fr; }
+  .intro-controls button { padding-inline: 14px; }
+  .intro-track { grid-column: 1 / -1; }
+  .intro-percent { display: none; }
+  .exhibition-home .site-nav { min-height: 116px; }
   .exhibition-intro:not([hidden]) { height: 300svh; }
   .intro-frame { width: 72vw; }
   .intro-frame.is-tall { width: 45vw; }
@@ -198,3 +210,6 @@ body:has(.exhibit-dialog[open]) { overflow: hidden; }
 
 /* ponytail: overlay incoming cover; card dimensions never change. */
 .project-cover .cycling-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* ponytail: reduced motion shows each curated frame once. */
+.static-exhibition [data-flow-copy] { display: none; }

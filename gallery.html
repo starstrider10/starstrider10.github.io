@@ -29,8 +29,8 @@
 <meta name="twitter:image:alt" content="Story of Leo — photography and filmmaking, beside a photograph of a person on a beach at sunset.">
 <meta name="theme-color" content="#F7F0F2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="interior.css?v=base-polish-1">
-<link rel="stylesheet" href="site-chrome.css?v=base-polish-1">
+<link rel="stylesheet" href="interior.css?v=dense-archive-1">
+<link rel="stylesheet" href="site-chrome.css?v=masthead-1">
 </head>
 <body class="gallery-page editorial-interior">
 
@@ -40,15 +40,14 @@
 
     <main id="main-content" class="gallery-main">
 
-        <header class="gallery-intro"><p class="eyebrow">Story of Leo / Visual archive</p><div class="gallery-intro-grid"><h1>Another way<br>to see.</h1><a class="text-link" href="portfolio.html">Selected work ↗</a></div></header>
+        <header class="gallery-intro"><p class="eyebrow">Story of Leo / Visual archive</p><div class="gallery-intro-grid"><h1>Another way<br>to see.</h1><a class="text-link" href="portfolio.html">Selected work</a></div></header>
         <div class="gallery-filters" role="group" aria-label="Filter gallery">
           <button type="button" class="filter-btn" onclick="filterGallery('prints')">Selected photographs</button>
           <button type="button" class="filter-btn" onclick="filterGallery('portraiture')">Portraiture</button>
           <button type="button" class="filter-btn" onclick="filterGallery('adventure')">Adventure</button>
-          <button type="button" class="filter-btn" onclick="filterGallery('street')">Street</button>
           <button type="button" class="filter-btn" onclick="filterGallery('all')">Full archive</button>
         </div>
-        <div class="gallery-category-control"><label for="gallery-category">Collection</label><select id="gallery-category" onchange="filterGallery(this.value)"><option value="prints">All Selected Photographs</option><option value="prints:alpine">Alpine &amp; Wilderness Prints</option><option value="prints:urban">Urban &amp; Skyline Prints</option><option value="prints:wildlife">Wildlife Prints</option><option value="prints:travel">Travel Prints</option><option value="portraiture">All Portraits</option><option value="sakura">Sakura Series</option><option value="adventure">All Adventure</option><option value="backpacking">Backpacking</option><option value="outdoors">Outdoors</option><option value="street">Street</option><option value="all">All Work (Archive)</option></select></div>
+        <div class="gallery-category-control" hidden><label for="gallery-category">Within collection</label><select id="gallery-category" onchange="filterGallery(this.value)"></select></div>
         <div class="gallery-status-row"><p id="gallery-status" role="status" aria-live="polite"></p><button type="button" id="archive-motion-toggle" aria-pressed="false" hidden>Pause archive motion</button></div>
         <!-- Hero / Album Preview Section -->
         <div id="gallery-container" class="space-y-12 mb-32">
@@ -131,14 +130,14 @@
                         <div id="modal-counter" class="text-[8px] uppercase tracking-[0.4em] text-[#6E727A] font-sans"></div>
                     </div>
                     <div class="text-[7px] uppercase tracking-[0.25em] text-[#6E727A]/80 font-sans mt-1 hidden md:block">
-                        [← / →] Navigate &bull; [Space] Exhibition &bull; [F] Fullscreen &bull; [ESC] Close
+                        [Left / Right] Navigate &bull; [Space] Exhibition &bull; [F] Fullscreen &bull; [ESC] Close
                     </div>
                 </div>
 
                 <!-- Artwork display preview controls -->
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F9F9FB]/10 border border-[#F9F9FB]/20 p-3 rounded-sm backdrop-blur-md w-full">
                     <button id="room-toggle-btn" onclick="toggleRoomView()" class="bg-[#F9F9FB]/20 hover:bg-[#F9F9FB]/30 text-[#F9F9FB] border border-[#F9F9FB]/30 px-3.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] font-sans transition-all duration-300 flex items-center gap-2">
-                        🖼️ Preview on Wall
+                        Preview on wall
                     </button>
 
                     <div class="flex items-center gap-2 text-[10px] font-sans uppercase tracking-widest text-[#F9F9FB]">
@@ -155,12 +154,12 @@
         </div>
 
     </main>
-<footer class="site-footer"><p>© 2026 Story of Leo</p><a href="mailto:hello@storyofleo.com">hello@storyofleo.com ↗</a><nav aria-label="Footer navigation"><a href="practice.html">Storytelling practice</a><a href="https://shop.storyofleo.com/" target="_blank" rel="noopener noreferrer">Print shop ↗</a></nav></footer>
+<footer class="site-footer"><p>© 2026 Story of Leo</p><a href="mailto:hello@storyofleo.com">hello@storyofleo.com</a></footer>
 
     <script src="gallery-data.js"></script>
-    <script src="portfolio-data.js?v=cover-cycle-1"></script>
-    <script src="gallery-local-data.js"></script>
-    <script src="gallery-logic.js?v=nicole-edit-1"></script>
+    <script src="portfolio-data.js?v=20261203"></script>
+    <script src="gallery-local-data.js?v=audit-cleanup-2"></script>
+    <script src="gallery-logic.js?v=audit-cleanup-2"></script>
 
     <script>
 

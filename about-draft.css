@@ -58,7 +58,7 @@ h1 span { color: var(--soft-rose); }
 .approach-grid .copy-panel { grid-column: 1 / 5; }
 .flags-image { grid-column: 6 / -1; }
 .light-panel { border-color: var(--rule-dark); border-left-color: var(--raspberry); background: var(--porcelain); }
-.light-panel .placeholder-label, .light-panel::before { color: var(--raspberry); }
+.light-panel .technical-label, .light-panel::before { color: var(--raspberry); }
 .light-panel > p:last-of-type { color: var(--text-muted-light); }
 .light-panel .about-link { border-color: var(--raspberry); margin-top: 22px; }
 .about-notes :focus-visible, .about-approach :focus-visible { outline-color: var(--raspberry); }
@@ -84,3 +84,20 @@ h1 span { color: var(--soft-rose); }
   .approach-grid .copy-panel { order: 2; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ponytail: inline icons and one dated growth card; no icon library or counters. */
+.social-proof { padding-block: 40px 64px; background: var(--obsidian); }
+.social-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 28px; }
+.social-proof h2 { font: 400 clamp(32px, 4vw, 52px)/1.1 var(--font-heading); letter-spacing: -.045em; }
+.social-profiles { display: flex; gap: 10px; }
+.social-profiles a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--text-muted-dark); }
+.social-profiles svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.social-profiles .icon-dot { fill: currentColor; stroke: none; }
+.social-profiles a:is(:hover,:focus-visible) { color: var(--soft-rose); }
+#audience-growth { max-width: 680px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--rule-light); border-left: 2px solid var(--soft-rose); }
+#audience-growth h3 { font: 400 1rem/1.5 var(--font-body); margin: 0 0 20px; }
+.growth-rates { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; }
+.growth-rates dt { font: 400 .875rem/1.6 var(--font-body); color: var(--text-muted-dark); }
+.growth-rates dd { margin: 6px 0 0; color: var(--soft-rose); font: 400 clamp(30px, 3.5vw, 44px)/1.15 var(--font-heading); letter-spacing: -.04em; white-space: nowrap; }
+.social-period { margin-top: 22px; font: 400 .75rem/1.7 var(--font-label); color: var(--text-muted-dark); }
+@media (max-width: 599px) { .growth-rates { grid-template-columns: 1fr; gap: 20px; } }
