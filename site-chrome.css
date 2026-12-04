@@ -1,5 +1,5 @@
 /* ponytail: same native shell across main routes; preserve each page's content. */
-.site-nav { position: relative; inset: auto; z-index: 50; width: calc(100% - 2 * var(--page-gutter)); max-width: calc(var(--content-width) - 2 * var(--page-gutter)); min-height: 132px; margin-inline: auto; padding: 24px 0 12px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; background: transparent; border-bottom: 1px solid var(--rule-dark); backdrop-filter: none; }
+.site-nav { position: relative; inset: auto; z-index: 50; width: calc(100% - 2 * var(--page-gutter)); max-width: calc(var(--content-width) - 2 * var(--page-gutter)); min-height: 92px; margin-inline: auto; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: transparent; border-bottom: 1px solid var(--rule-dark); backdrop-filter: none; }
 .home-cinematic .site-nav { border-color: var(--rule-light); }
 .site-brand { display: inline-flex; align-items: center; font: 400 clamp(18px, 2vw, 24px)/1.2 Georgia, serif; letter-spacing: .12em; white-space: nowrap; text-transform: uppercase; }
 .site-brand::before { content: none; }
@@ -31,7 +31,7 @@
 @media (max-width: 1023px) and (min-width: 768px) { .site-links { gap: 16px; } }
 @media (max-width: 767px) {
   /* ponytail: all five native links stay visible beneath wordmark, even without JS. */
-  .site-nav { min-height: 116px; padding-block: 20px 8px; gap: 12px; }
+  .site-nav { min-height: 116px; padding-block: 20px 8px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; }
   .site-links { display: flex; width: 100%; justify-content: space-between; gap: 8px; font-size: clamp(.75rem, 3.35vw, .875rem); }
   #mobile-menu-btn, .mobile-navigation { display: none; }
   .site-footer { flex-direction: column; gap: 16px; }

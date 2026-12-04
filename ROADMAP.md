@@ -1,6 +1,25 @@
 # Story of Leo — Roadmap
 
-Updated: 2026-12-03. Owner requested publishing pending changes and supplied new portrait folder. Current release includes November cleanup and Caleb gallery; verify Pages deployment after push.
+Updated: 2026-12-04. Owner approved current changes for publication; deployment verification pending.
+
+## December 4 — Kaua and desktop caption cleanup
+
+- Owner approved publication after desktop formatting fix. Includes December 3 navigation, smoother Home lanes and new About headshot draft.
+- Added Kaua as sixth image-only portrait story; seven frames. Cover: supplied `4.jpg`, wider green-shirt woodland portrait. Numbered 1–4 retained in order, with wider garden context and candid breaks.
+- Sequence: BBB05457 (garden wall), 1.jpg (backlit green-shirt portrait), 2.jpg (looking up), DSCF4581 (lying on grass), 3.jpg (close portrait), 4.jpg (woodland railing), DSCF4599 (upside-down branch).
+- Reviewed 17 Kaua and 17 Vivian files; IG folders excluded as alternate exports. Vivian held back: meadow sequence adds less range than strengthening Events and Adventures. Optional future shortlist: DSC00373, DSC00419, DSC00454, DSC00510, DSC00662. Originals untouched; 21 Kaua responsive WebPs total 3,787,806 bytes.
+- Film/event card captions now stack title and sentence across card width. Legacy 12-column editorial grid caused squeezed, overlapping desktop text; scoped CSS override fixes it without changing full project layouts.
+- Verified 10 site checks, 9 motion tests, clean diff. Desktop/mobile Kaua opening, seven loaded images, natural framing, close/Escape and exact opener focus return checked. Film captions use full card width on desktop/mobile; sentences below titles, no mobile overflow. Muted previews and unmuted full-film controls checked.
+- Evidence and exact source sequence: `outputs/portrait-review-2026-12-04/`. Publish approved; confirm matching Pages deployment and live assets before marking release complete.
+
+## December 3 follow-up — local draft
+
+- Desktop navigation sits to the right of LEO FAN; mobile links stack underneath. Regular-weight typography retained.
+- Home lanes now compensate for fractional scroll rounding with a small inner-track transform; measured tile widths preserve spacing across recycling. Native horizontal browsing and existing pause controls retained. Archive runtime unchanged.
+- About's first photograph replaced with supplied December 3 headshot; responsive 480/960/1440px WebP copies preserve framing. Original untouched; remaining About photographs unchanged.
+- Verified: 10 site checks, 9 motion tests (including fractional movement with rounded native scrolling), and clean diff whitespace. Browser checked desktop/mobile navigation, new portrait loading, no mobile overflow, photo opening, Escape and exact opener focus restoration. Reduced-motion behavior covered by existing automated checks; OS setting not toggled.
+- Screenshots: `outputs/nav-flow-2026-12-03/about-desktop.jpg` and `about-mobile.jpg`. Local preview: `http://127.0.0.1:8766/about.html`.
+- Next: owner review headshot framing and motion on their phone; publish this draft only after approval. No blockers. Unrelated untracked experimental assets preserved.
 
 ## December 3 release preparation
 

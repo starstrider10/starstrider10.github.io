@@ -196,6 +196,56 @@ const portfolioProjects = [
     ]
   },
   {
+    "id": "kaua",
+    "category": "portraits",
+    "title": "Kaua",
+    "coverIndex": 5,
+    "images": [
+      {
+        "src": "assets/portrait-projects/kaua-garden-wall-1440.webp",
+        "alt": "Kaua seated on a stone wall among ferns and autumn trees",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "src": "assets/portrait-projects/kaua-01-1440.webp",
+        "alt": "Kaua in a green shirt beneath warm backlight in the trees",
+        "width": 1440,
+        "height": 2160
+      },
+      {
+        "src": "assets/portrait-projects/kaua-02-1440.webp",
+        "alt": "Kaua looking upward in a burgundy sweater beneath orange leaves",
+        "width": 1440,
+        "height": 2160
+      },
+      {
+        "src": "assets/portrait-projects/kaua-grass-1440.webp",
+        "alt": "Kaua lying with arms outstretched on the grass beneath autumn trees",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "src": "assets/portrait-projects/kaua-03-1440.webp",
+        "alt": "Close portrait of Kaua in a burgundy sweater against golden foliage",
+        "width": 1440,
+        "height": 2160
+      },
+      {
+        "src": "assets/portrait-projects/kaua-04-1440.webp",
+        "alt": "Kaua looking aside beside a wooden railing in sunlit woodland",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "src": "assets/portrait-projects/kaua-upside-down-1440.webp",
+        "alt": "Kaua hanging upside down from a tree branch in the park",
+        "width": 1440,
+        "height": 960
+      }
+    ]
+  },
+  {
     "id": "outdoor-portraits",
     "category": "archive",
     "label": "Portraits / Environmental storytelling",

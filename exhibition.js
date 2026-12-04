@@ -223,9 +223,12 @@
         while (state.steps.length && state.x >= state.steps[0]) {
           state.x -= state.steps[0];
           state.steps.push(state.steps.shift());
-          lane.append(lane.firstElementChild);
+          state.track.append(state.track.firstElementChild);
         }
         lane.scrollLeft = state.x;
+        // ponytail: compensate rounded scroll offsets on one layer per lane; keep native swiping.
+        state.fraction = state.x - lane.scrollLeft;
+        state.track.style.transform = `translate3d(${-state.fraction}px,0,0)`;
       });
     }
     lastTime = time;
@@ -235,32 +238,34 @@
     document.body.classList.toggle('static-exhibition', reduce.matches);
     for (let row = 0; row < selection.length / 4; row++) {
       const lane = document.createElement('div'); lane.className = 'exhibit-lane';
+      const track = document.createElement('div'); track.className = 'exhibit-track';
       const available = mobile.matches ? selection.slice(0, 8) : selection;
       const offset = (row * 4) % available.length;
       const group = available.slice(offset).concat(available.slice(0, offset));
-      lane.innerHTML = group.map((item, i) => {
+      track.innerHTML = group.map((item, i) => {
         const markup = tile(item.project, item.index, i >= 2);
         return i >= 4 ? markup.replace('<button', '<button data-flow-copy') : markup;
       }).join('');
+      lane.append(track);
       home.append(lane);
-      const state = {lane, x: 0, steps: []};
+      const state = {lane, track, x: 0, fraction: 0, steps: []};
       function measure() {
         if (!lane.clientWidth) { state.steps = []; return; }
         const gap = parseFloat(getComputedStyle(lane).columnGap) || 0;
-        const widest = Math.max(...[...lane.children].map(item => item.offsetWidth));
+        const widest = Math.max(...[...track.children].map(item => item.getBoundingClientRect().width));
         // ponytail: enough repeated media to cover wide screens, using cached image requests.
-        while (!reduce.matches && lane.scrollWidth < lane.clientWidth + widest + 160 && lane.children.length < 40) {
-          lane.insertAdjacentHTML('beforeend', group.map(item => tile(item.project, item.index, true).replace('<button', '<button data-flow-copy')).join(''));
+        while (!reduce.matches && track.scrollWidth < lane.clientWidth + widest + 160 && track.children.length < 40) {
+          track.insertAdjacentHTML('beforeend', group.map(item => tile(item.project, item.index, true).replace('<button', '<button data-flow-copy')).join(''));
         }
-        state.steps = [...lane.children].map(item => item.offsetWidth + gap);
-        state.x = lane.scrollLeft;
+        state.steps = [...track.children].map(item => item.getBoundingClientRect().width + gap);
+        state.x = lane.scrollLeft + state.fraction;
       }
       measure();
       if ('ResizeObserver' in window) new ResizeObserver(measure).observe(lane);
       reduce.addEventListener('change', measure);
       lanePositions.push(state);
       lane.addEventListener('scroll', () => {
-        if (!drifting() || (touchPause && lane === touchLane) || (focusPause && lane.contains(document.activeElement))) state.x = lane.scrollLeft;
+        if (!drifting() || (touchPause && lane === touchLane) || (focusPause && lane.contains(document.activeElement))) state.x = lane.scrollLeft + state.fraction;
       }, {passive:true});
     }
     observePreviews();

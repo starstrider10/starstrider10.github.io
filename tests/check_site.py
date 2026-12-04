@@ -111,7 +111,7 @@ class SiteChecks(unittest.TestCase):
         self.assertNotIn('photo-collage', about)
         self.assertNotIn('about-leo-lake', about)
         self.assertNotIn('about-leo-guitar', about)
-        for name in ['travel-portrait', 'rainbow', 'prayer-flags']:
+        for name in ['headshot', 'rainbow', 'prayer-flags']:
             for size in [480, 960, 1440]:
                 asset = f'assets/about-{name}-{size}.webp'
                 self.assertIn(asset, about)
@@ -138,12 +138,12 @@ class SiteChecks(unittest.TestCase):
             ['node', '-e', script + '\nconsole.log(JSON.stringify({portfolioProjects, homeSelection}));'],
             cwd=ROOT))
         projects = {p['id']: p for p in data['portfolioProjects']}
-        self.assertEqual(len(projects), 16)
+        self.assertEqual(len(projects), 17)
         self.assertEqual(sum(p['category'] == 'content' for p in projects.values()), 6)
         self.assertEqual(projects['life-outdoors']['category'], 'adventures')
         self.assertEqual(projects['outdoor-portraits']['category'], 'archive')
         self.assertEqual([p['id'] for p in projects.values() if p['category'] == 'portraits'],
-                         ['nicole', 'christie', 'isabella', 'spring-portraits', 'caleb'])
+                         ['nicole', 'christie', 'isabella', 'spring-portraits', 'caleb', 'kaua'])
         for project in projects.values():
             if project['category'] != 'content':
                 continue

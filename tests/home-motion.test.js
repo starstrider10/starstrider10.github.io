@@ -111,13 +111,27 @@ function exhibitionPage() {
       classList: { toggle(name, on) { on ? classes.add(name) : classes.delete(name); } }
     },
     getElementById: id => ({ exhibition: home, 'motion-toggle': control })[id],
-    createElement: tag => tag === 'dialog' ? dialog : {
-      scrollLeft: 0, scrollWidth: 900, clientWidth: 400,
-      children: Array.from({length: 4}, (_, id) => ({id, offsetWidth:200})),
-      get firstElementChild() { return this.children[0]; },
-      append(item) { this.children.push(this.children.shift()); },
-      contains(item) { return this.children.includes(item); },
-      addEventListener() {}
+    createElement: tag => {
+      if (tag === 'dialog') return dialog;
+      let scroll = 0;
+      return {
+        style: {}, clientWidth:400, children:[],
+        get scrollLeft() { return scroll; },
+        // ponytail: reproduce browsers that round programmatic scroll positions.
+        set scrollLeft(value) { scroll = Math.round(value); },
+        get scrollWidth() { return 900; },
+        set innerHTML(value) {
+          this.children = Array.from({length:4}, (_,id) => ({id, getBoundingClientRect:() => ({width:200.25})}));
+        },
+        get firstElementChild() { return this.children[0]; },
+        append(item) {
+          const index = this.children.indexOf(item);
+          if (index !== -1) this.children.splice(index,1);
+          this.children.push(item);
+        },
+        contains(item) { return this.children.some(child => child === item || child.contains?.(item)); },
+        addEventListener() {}
+      };
     },
     addEventListener() {},
     querySelectorAll: () => []
@@ -136,9 +150,27 @@ function exhibitionPage() {
     tick: time => nextFrame(time) };
 }
 
+function laneOffset(lane) {
+  const transform = lane.firstElementChild.style.transform || '';
+  const shift = Number(transform.match(/translate3d\(([-\d.]+)px/)?.[1] || 0);
+  return lane.scrollLeft - shift;
+}
+
+// Motion must advance every frame even when native scrollLeft rounds to whole pixels.
+test('fractional drift stays continuous with rounded native scrolling', () => {
+  const p = exhibitionPage();
+  let previous = 0;
+  for (let frame=1; frame<=120; frame++) {
+    p.tick(frame * 1000 / 60);
+    const position = laneOffset(p.lanes[0]);
+    assert.ok(Math.abs(position - previous - 16 / 60) < .00001);
+    previous = position;
+  }
+});
+
 test('exhibition pauses manually and when hidden; viewer leaves background moving', () => {
   const p = exhibitionPage();
-  const left = () => p.lanes[0].scrollLeft;
+  const left = () => laneOffset(p.lanes[0]);
   p.tick(20);
   const moving = left();
   assert.ok(moving > 0);
@@ -163,44 +195,44 @@ test('exhibition preference changes stop drift without rebuilding tiles', () => 
   const p = exhibitionPage();
   p.tick(20);
   const lane = p.lanes[0];
-  const initial = lane.scrollLeft;
+  const initial = laneOffset(lane);
   p.preference.matches = true;
   p.preference.change();
   p.tick(40);
-  assert.equal(lane.scrollLeft, initial);
+  assert.equal(laneOffset(lane), initial);
   assert.equal(p.lanes.length, 3);
   assert.ok(p.classes.has('static-exhibition'));
   assert.ok(p.control.hidden);
   p.preference.matches = false;
   p.preference.change();
   p.tick(60);
-  assert.ok(lane.scrollLeft > initial);
+  assert.ok(laneOffset(lane) > initial);
   assert.equal(p.control.hidden, false);
 });
 
 // ponytail: exercise real lane recycling through multiple wraps, rather than matching source text.
 test('all Home lanes travel left continuously and recycle in order', () => {
   const p = exhibitionPage();
-  const originals = p.lanes.map(lane => [...lane.children]);
+  const originals = p.lanes.map(lane => [...lane.firstElementChild.children]);
   for (let frame=1; frame<=1500; frame++) p.tick(frame * 50);
   for (const [i,lane] of p.lanes.entries()) {
-    assert.ok(lane.scrollLeft >= 0 && lane.scrollLeft < 220);
-    assert.equal(lane.children.length, 4);
-    assert.deepEqual(new Set(lane.children), new Set(originals[i]));
-    const wraps = Math.floor(1500 * .05 * (i % 2 ? 12 : 16) / 220);
-    assert.equal(lane.children[0], originals[i][wraps % 4]);
+    assert.ok(laneOffset(lane) >= 0 && laneOffset(lane) < 220.25);
+    assert.equal(lane.firstElementChild.children.length, 4);
+    assert.deepEqual(new Set(lane.firstElementChild.children), new Set(originals[i]));
+    const wraps = Math.floor(1500 * .05 * (i % 2 ? 12 : 16) / 220.25);
+    assert.equal(lane.firstElementChild.children[0], originals[i][wraps % 4]);
   }
 });
 
 test('keyboard focus holds only its lane while other lanes continue', () => {
   const p = exhibitionPage();
-  const button = p.lanes[0].children[0];
+  const button = p.lanes[0].firstElementChild.children[0];
   button.matches = () => true;
   button.scrollIntoView = () => {};
   p.document.activeElement = button;
   p.listeners.focusin({target:button});
   p.tick(50);
-  assert.equal(p.lanes[0].scrollLeft, 0);
-  assert.ok(p.lanes[1].scrollLeft > 0);
-  assert.ok(p.lanes[2].scrollLeft > 0);
+  assert.equal(laneOffset(p.lanes[0]), 0);
+  assert.ok(laneOffset(p.lanes[1]) > 0);
+  assert.ok(laneOffset(p.lanes[2]) > 0);
 });
