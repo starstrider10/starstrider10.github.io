@@ -1,60 +1,38 @@
-<!DOCTYPE html>
-<html lang="en" >
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Story of Leo | Photography &amp; Visual Storytelling</title>
-    <link rel="preconnect" href="https://res.cloudinary.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="design-tokens.css?v=desktop-labels-1">
-    <link rel="stylesheet" href="exhibition.css?v=caption-flow-2">
-
-<meta name="description" content="Photographs and films by Leo Fan, based in Seattle. Explore the portfolio and visual archive.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leo Fan — Photography and film</title>
+<meta name="description" content="Photographs by Leo Fan, from Seattle portraits to the mountains of the North Cascades.">
 <link rel="canonical" href="https://www.storyofleo.com/">
-<meta property="og:title" content="Story of Leo | Photography &amp; Visual Storytelling">
-<meta property="og:description" content="Photographs and films by Leo Fan, based in Seattle. Explore the portfolio and visual archive.">
+<link rel="icon" href="favicon.svg">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Leo Fan — Photography and film">
+<meta property="og:description" content="Photographs by Leo Fan, from Seattle portraits to the mountains of the North Cascades.">
 <meta property="og:url" content="https://www.storyofleo.com/">
-<meta property="og:site_name" content="Story of Leo">
 <meta property="og:image" content="https://www.storyofleo.com/assets/social-preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Story of Leo — photography and filmmaking, beside a photograph of a person on a beach at sunset.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.storyofleo.com/assets/social-preview.jpg">
-<meta name="twitter:image:alt" content="Story of Leo — photography and filmmaking, beside a photograph of a person on a beach at sunset.">
-<meta name="theme-color" content="#18171B">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site-chrome.css?v=responsive-nav-2">
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<script src="v2-selection.js" defer></script>
+<script src="v2.js" defer></script>
 </head>
-<body class="home-cinematic exhibition-home">
-<section class="exhibition-intro" id="exhibition-intro" aria-label="Portfolio opening" hidden>
-  <div class="intro-stage">
-    <div class="intro-masthead" aria-hidden="true">Leo Fan</div>
-    <div class="intro-frames" aria-hidden="true"></div>
-    <div class="intro-credit" aria-hidden="true">
-      <span>Leo Fan</span>
-      <small>Photography &amp; Film</small>
-    </div>
-    <div class="intro-controls">
-      <button type="button" aria-label="Enter gallery">Enter gallery</button><span class="intro-scroll-hint">or scroll to enter</span>
-      <span class="intro-track" aria-hidden="true"></span>
-      <span class="intro-percent" aria-hidden="true">00%</span>
-    </div>
-  </div>
-</section>
-<a class="skip-link" href="#main-content">Skip to content</a>
-<div class="exhibition-backdrop" aria-hidden="true"><img src="https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_2500/homepage/hero_poster.jpg" srcset="https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_640/homepage/hero_poster.jpg 640w, https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/homepage/hero_poster.jpg 1200w, https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_2000/homepage/hero_poster.jpg 2000w" sizes="100vw" width="1200" height="1000" fetchpriority="high" decoding="async" alt=""></div>
-<nav class="site-nav" aria-label="Main navigation"><a href="index.html" class="site-brand">LEO FAN</a><div class="site-links"><a href="index.html" aria-current="page">Home</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><a href="gallery.html">Archive</a><a href="about.html">About</a></div><button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">Menu</button><div id="mobile-menu" class="mobile-navigation" hidden><a href="index.html" aria-current="page">Home</a><a href="portfolio.html">Portfolio</a><a href="services.html">Services</a><a href="gallery.html">Archive</a><a href="about.html">About</a></div></nav>
-<main id="main-content" tabindex="-1">
-<h1 class="visually-hidden">Leo Fan — photographs and films</h1>
-<div id="exhibition" aria-label="Selected photographs and films"></div>
-<a class="home-contact" href="mailto:hello@storyofleo.com">Contact</a>
-<button type="button" id="motion-toggle" hidden aria-pressed="false">Pause motion</button>
-<noscript><p><a href="gallery.html">Browse Archive</a> · <a href="services.html">Services</a></p></noscript>
+<body>
+<header id="top">
+  <h1 class="identity"><a class="brand" href="index.html">Leo Fan</a></h1>
+  <nav aria-label="Main"><a href="portfolio.html">Work</a><a href="about.html">About</a></nav>
+</header>
+<main>
+  <section id="work" aria-label="Selected photographs"></section>
 </main>
-<script src="portfolio-data.js?v=20261204-kaua"></script><script src="exhibition.js?v=smooth-flow-1" defer></script><script src="site.js?v=page-wipe-1" defer></script>
+<footer id="contact"><a href="mailto:hello@storyofleo.com">hello@storyofleo.com</a>
+<a href="https://www.instagram.com/leo.inframe/">Instagram</a>
+<a href="https://www.youtube.com/channel/UCnCJHFg2T2L0UHBdC-1fXsw">YouTube</a>
+<a href="https://www.tiktok.com/@leo.inframe">TikTok</a></footer>
+<dialog aria-labelledby="name">
+  <div class="bar"><span id="name"></span><button id="expand" hidden>Full screen</button><button id="close">Close ×</button></div>
+  <div id="picture"></div>
+  <div class="bar"><button id="prev">← Prev</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div>
+</dialog>
 </body></html>

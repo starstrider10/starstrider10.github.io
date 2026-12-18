@@ -1,0 +1,138 @@
+* { box-sizing:border-box }
+:root { background:#0b0b0b; color:#ccc9c5; font:400 14px/1.5 'IBM Plex Mono',monospace }
+body { margin:0; padding:0 3vw 5vw }
+a,button { font:inherit; color:inherit; text-decoration:none }
+button { display:block; border:0; background:transparent; padding:0; cursor:pointer }
+a:hover,nav a[aria-current] { text-decoration:underline; text-underline-offset:.35em }
+a:focus-visible,button:focus-visible { outline:2px solid currentColor; outline-offset:4px }
+header,.bar { display:flex; align-items:center; justify-content:space-between }
+header { height:clamp(84px,9vw,128px) }
+.brand { font:400 clamp(18px,2vw,24px)/1.2 Georgia,serif; letter-spacing:.12em; text-transform:uppercase }
+nav { display:flex; gap:clamp(20px,2.4vw,42px); font-size:clamp(14px,1.2vw,17px) }
+nav a,.bar button { padding:14px 0 }
+img { display:block; width:100%; height:auto }
+#work { margin:auto; width:min(94vw, max(64vw, 1000px)); display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,1.3vw,30px) }
+#work button { position:relative; aspect-ratio:3/4; overflow:hidden; background:#151515 }
+#work img { position:absolute; inset:0; height:100%; object-fit:cover }
+#work .label { position:absolute; inset:0; display:grid; place-content:center; background:#0007; color:white; letter-spacing:.06em; opacity:0; text-transform:uppercase; font-size:12px }
+@media(hover:hover) { #work button:hover .label { opacity:1 } }
+#work button:focus-visible .label { opacity:1 }
+@media(prefers-reduced-motion:no-preference) { .label { transition:opacity .22s } }
+body.projects { background:#faf9f6; color:#181817; min-height:100vh }
+.projects main { max-width:1500px; margin:auto }
+h1,h2 { font:400 clamp(40px,6vw,96px)/1.1 Georgia,serif; letter-spacing:-.04em; margin:.6em 0 }
+h2 { margin-top:1.5em }
+.project-title { margin:.6em 0; font-size:clamp(32px,4vw,74px) }
+article { display:grid; grid-template-columns:56% 36%; gap:8%; align-items:center; border-top:1px solid; padding:4vw 0 }
+article img { max-height:70vh; object-fit:contain; object-position:left }
+article p { max-width:36ch; font:400 clamp(17px,1.5vw,24px)/1.5 Georgia,serif }
+article button { text-decoration:underline; text-underline-offset:.4em; padding:14px 0 }
+.row { width:100%; display:grid; grid-template-columns:7% 1fr 30% auto; align-items:center; padding:14px 1%; text-align:left; border-top:1px solid #9998 }
+.row strong { font:400 clamp(21px,2.6vw,46px)/1.2 Georgia,serif }
+.row:is(:hover,:focus-visible) { background:#111; color:white }
+#peek { position:fixed; pointer-events:none; width:320px; height:225px; object-fit:contain; z-index:2 }
+@media(max-width:760px) {
+  body { padding:0 4vw 8vw }
+  header { height:76px }
+  #work { width:100%; grid-template-columns:1fr 1fr; gap:9px }
+  #work button:nth-child(3n of [aria-haspopup]) { grid-column:1/-1; aspect-ratio:4/3 }
+  #work button:nth-child(3) { aspect-ratio:4/5 }
+  article { display:block; padding:24px 0 }
+  article img { margin-bottom:20px; max-height:55vh; width:auto; max-width:100% }
+  .row { grid-template-columns:10% 1fr auto; min-height:60px }
+  .row small { display:none }
+  .bar { font-size:11px }
+}
+html:has(dialog[open]) { overflow:hidden }
+dialog { margin:0; border:0; width:100%; max-width:none; height:100dvh; max-height:none; background:#161614; color:white; padding:max(8px,env(safe-area-inset-top)) 4vw max(8px,env(safe-area-inset-bottom)) }
+dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto }
+#picture img { width:100%; height:100%; object-fit:contain; background:none }
+.bar button { min-width:64px }
+.bar button:last-child { text-align:right }
+[hidden] { display:none }
+.identity { margin:0; line-height:1; font-size:inherit }
+#work .postcard { grid-column:1/-1; aspect-ratio:16/9; width:100% }
+.postcard video { display:block; width:100%; height:100% }
+.bar button { padding:16px 0 }
+#picture.sheet { overflow:auto; padding:6px; overscroll-behavior:contain }
+.sheet button { display:block; width:100%; break-inside:avoid; margin-bottom:1.4vw }
+#picture.sheet img { height:auto; background:#242422 }
+#picture.sheet button:hover img { opacity:.86 }
+dialog:has(.sheet) .bar:last-child { justify-content:end }
+@media(max-width:760px) {
+  .sheet button { margin-bottom:10px }
+}
+.sheet > div { column-count:3; column-gap:1.4vw }
+@media(max-width:760px) { .sheet > div { column-count:2; column-gap:10px } }
+/* ponytail: local opening media, shared gallery timing and interruption controls. */
+.cinema { position:fixed; inset:0; z-index:3; pointer-events:none; display:grid; place-items:center; overflow:hidden; background:#0b0b0b; animation:reveal .38s 1.95s forwards }
+.cinema > * { grid-area:1/1; min-width:0; min-height:0 }
+.cinema video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:dim 1s .45s forwards }
+.cinema img { width:auto; max-width:76vw; max-height:56svh; animation:stack .17s ease-out backwards; transform:rotate(var(--tilt)) }
+@keyframes stack { from { opacity:0; transform:scale(.9) rotate(var(--tilt)) } }
+@keyframes dim { to { opacity:.25 } }
+@keyframes reveal { to { opacity:0 } }
+
+/* Work and chapter navigation */
+.sections,footer { display:flex; align-items:center; gap:8px 2.4vw; flex-wrap:wrap; padding:14px 0 }
+.sections { border-top:1px solid; border-bottom:1px solid #8887 }
+.sections > * { padding:12px 0 }
+.sections button[aria-pressed=true],.sections button:hover { text-decoration:underline; text-underline-offset:5px }
+footer { margin-top:8vw; border-top:1px solid #8887 }
+footer a:first-child { margin-right:auto }
+footer a { padding:12px 0 }
+main :is(section,article,button) { scroll-margin-top:2rem }
+#selected article:first-of-type { border:0; padding-top:0 }
+#selected article > button { padding:0; width:100% }
+#selected img { margin:auto; object-position:center }
+.row strong { padding-right:1em }
+.films { display:grid; grid-template-columns:1fr 1fr; gap:4vw }
+.films video { width:100%; aspect-ratio:16/9; background:#111 }
+.films h3 { font:400 clamp(24px,3vw,48px)/1.2 Georgia,serif; margin:.6em 0 }
+.films p { max-width:48ch }
+.films a,.memoir article a:not(:has(img)) { display:inline-block; padding:12px 0; text-decoration:underline; text-underline-offset:.35em }
+.archive-grid { columns:3; column-gap:2vw; margin-top:3vw }
+.archive-grid button { width:100%; margin-bottom:2.8vw; break-inside:avoid; text-align:left }
+.archive-grid span { display:block; font-size:12px; padding-top:10px }
+.archive-grid img,.projects article img { background:#ebe9e4 }
+.archive-grid img { object-fit:contain }
+img.missing { color:inherit; border:1px solid }
+#picture { min-height:0 }
+#picture video { display:block; width:100%; height:100%; object-fit:contain }
+.bar { gap:12px }
+#name { margin-right:auto }
+.clip { position:relative }
+.clip::after { content:'▶'; position:absolute; left:1em; bottom:1em; background:#161614dd; color:white; padding:.6em 1em }
+.memoir figure { margin:0 }
+.memoir .intro { font:400 clamp(21px,2.25vw,38px)/1.4 Georgia,serif; max-width:50ch; margin:1.4em 0 2em }
+.memoir .sections { margin:2em 0 0 }
+.memoir article { border-top:1px solid #aaa; padding-block:6vw }
+.memoir article:nth-of-type(2) { grid-template-columns:40% 52% }
+.memoir article img { object-position:center }
+.memoir details { max-width:55ch; margin:1em 0 }
+.memoir summary { cursor:pointer }
+@media(max-width:760px) {
+  .sections,footer { gap:0 18px; font-size:12px }
+  .sections > * { padding:10px 0 }
+  footer a:first-child { width:100% }
+  .films { grid-template-columns:1fr; gap:11vw }
+  .archive-grid { columns:2; column-gap:12px }
+  .archive-grid button { margin-bottom:20px }
+  .archive-grid span { font-size:11px }
+  .bar button { min-width:44px }
+  #name { overflow-wrap:anywhere }
+  #selected article { padding:32px 0 }
+  .memoir article { display:flex; flex-direction:column; align-items:start; gap:18px }
+  .memoir figure { width:100% }
+  .memoir article img { width:100%; margin:0 auto }
+}
+#selected { margin-top:4vw }
+.row img { width:62px; height:62px; object-fit:cover }
+@media(max-width:760px),(hover:none) {
+  .row:has(img) { grid-template-columns:76px 1fr auto }
+  .row small { display:none }
+}
+.projects article img { background:transparent }
+#selected .project-title { margin-block:.6em }
+body { padding-bottom:max(3vw,env(safe-area-inset-bottom)) }
+dialog { padding-inline:max(4vw,env(safe-area-inset-left)) max(4vw,env(safe-area-inset-right)) }

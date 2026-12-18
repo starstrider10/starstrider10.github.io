@@ -10,3 +10,35 @@ exclude:
   - tests
   - outputs
   - sync_cloudinary.py
+  - WEBSITE_V2_SPEC.md
+  - tools
+  - output
+  - generated_images
+  - practice.html
+  - portfolio-data.js
+  - portfolio.js
+  - gallery-data.js
+  - gallery-local-data.js
+  - gallery-logic.js
+  - home-motion.js
+  - home.css
+  - exhibition.js
+  - exhibition.css
+  - vendor
+  - assets/video/full-moon.mp4
+  - assets/video/full-moon-preview.mp4
+  - assets/video/life-i-promised.mp4
+  - assets/video/life-i-promised-preview.mp4
+  - assets/video/rest-vs-rot.mp4
+  - assets/video/rest-vs-rot-preview.mp4
+  - assets/video/made-of-stars-preview.mp4
+  - assets/full-moon-poster.jpg
+  - assets/life-i-promised-poster.jpg
+  - assets/rest-vs-rot-poster.jpg
+  - assets/made-of-stars-poster.jpg
+  - assets/about-leo-lake.jpeg
+  - assets/about-leo-guitar.jpg
+  - assets/about-aero-world.md
+  - assets/about-aero-world.png
+  - assets/photos/p6ceb66f4759b072f-*
+  - assets/photos/pf06f829bcc3dbbf5-*

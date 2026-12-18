@@ -1,25 +1,59 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio | Story of Leo</title>
-<link rel="stylesheet" href="design-tokens.css?v=desktop-labels-1"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="utilities.css"><link rel="stylesheet" href="style.css?v=20261030-packages"><link rel="stylesheet" href="portfolio-palette.css?v=readability-1">
-
-<meta name="description" content="Selected photographs and films by Leo, based in Seattle. Portraits, outdoor stories, personal reflections and music videos.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work — Leo Fan</title>
+<meta name="description" content="Selected portraits, events, alpine journeys, films and a photographic archive by Leo Fan.">
 <link rel="canonical" href="https://www.storyofleo.com/portfolio.html">
-<meta property="og:title" content="Portfolio | Story of Leo">
-<meta property="og:description" content="Selected photographs and films by Leo, based in Seattle. Portraits, outdoor stories, personal reflections and music videos.">
+<link rel="icon" href="favicon.svg">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Work — Leo Fan">
+<meta property="og:description" content="Selected portraits, events, alpine journeys, films and a photographic archive by Leo Fan.">
 <meta property="og:url" content="https://www.storyofleo.com/portfolio.html">
-<meta property="og:site_name" content="Story of Leo">
 <meta property="og:image" content="https://www.storyofleo.com/assets/social-preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Story of Leo — photography and filmmaking, beside a photograph of a person on a beach at sunset.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.storyofleo.com/assets/social-preview.jpg">
-<meta name="twitter:image:alt" content="Story of Leo — photography and filmmaking, beside a photograph of a person on a beach at sunset.">
-<meta name="theme-color" content="#F7F0F2">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="interior.css?v=base-polish-1">
-<link rel="stylesheet" href="site-chrome.css?v=responsive-nav-2">
-<link rel="stylesheet" href="exhibition.css?v=caption-flow-2"></head><body class="portfolio-page editorial-interior exhibition-portfolio"><a class="skip-link" href="#main-content">Skip to content</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html" class="site-brand">LEO FAN</a><div class="site-links"><a href="index.html">Home</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="services.html">Services</a><a href="gallery.html">Archive</a><a href="about.html">About</a></div><button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">Menu</button><div id="mobile-menu" class="mobile-navigation" hidden><a href="index.html">Home</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="services.html">Services</a><a href="gallery.html">Archive</a><a href="about.html">About</a></div></nav><main id="main-content" class="portfolio-main"><h1 class="visually-hidden">Portfolio</h1><section id="selected-work" aria-label="Selected projects"><div class="portfolio-toolbar"><div class="portfolio-filters" role="group" aria-label="Filter portfolio"><button data-filter="photography" aria-pressed="true">Photography</button><button data-filter="film" aria-pressed="false">Film</button></div><button type="button" id="film-motion-toggle" hidden>Pause previews</button></div><p id="work-status" class="visually-hidden" role="status"></p><div id="portfolio-projects"></div></section><a id="investment" class="visually-hidden" href="services.html">Services and packages</a><noscript><p><a href="gallery.html">Browse photographs in Archive</a> · <a href="services.html">Services and packages</a></p></noscript></main><footer class="site-footer"><p>© 2026 Story of Leo</p><a href="mailto:hello@storyofleo.com">hello@storyofleo.com</a></footer><script src="portfolio-data.js?v=20261204-kaua"></script><script src="exhibition.js?v=smooth-flow-1" defer></script><script src="site.js?v=page-wipe-1" defer></script></body></html>
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<script src="v2-selection.js" defer></script>
+<script src="v2.js" defer></script>
+</head>
+<body class="projects">
+<header id="top">
+  <a class="brand" href="index.html">Leo Fan</a>
+  <nav aria-label="Main"><a href="portfolio.html" aria-current="page">Work</a><a href="about.html">About</a></nav>
+</header>
+<main>
+  <h1>Selected work</h1>
+  <nav class="sections" aria-label="Work sections">
+    <a href="#portraits">Portraits</a>
+    <a href="#events">Events &amp; Commercial</a><a href="#adventures">Adventures &amp; Outdoors</a>
+    <a href="#films">Films</a><a href="#archive">Photographic archive</a>
+  </nav>
+  <section id="selected" aria-label="Selected work"></section>
+  <section id="index" aria-label="Project index"></section>
+  <section id="films"><h2>Films</h2>
+    <div class="films">
+      <div><video controls playsinline preload="none" poster="assets/minute-of-storytelling-poster.jpg" aria-label="A minute of storytelling preview" src="assets/video/minute-of-storytelling-preview.mp4"></video>
+      <h3>A minute of storytelling</h3><p>A UW student learns a useless skill to step outside a productivity cult.</p>
+      <a href="https://www.youtube.com/watch?v=1FaijuGNto0">Watch on YouTube ↗</a></div>
+      <div><video controls playsinline preload="none" poster="assets/young-and-beautiful-poster.jpg" aria-label="Young and Beautiful music video preview" src="assets/video/young-and-beautiful-preview.mp4"></video>
+      <h3>Young and Beautiful</h3><p>Music video for a cover. Direction, filming, editing and color by Leo Fan.</p>
+      <a href="https://www.youtube.com/watch?v=YpRT2H2vnTw">Watch on YouTube ↗</a></div>
+    </div>
+  </section>
+  <section id="archive"><h2>Photographic archive</h2>
+    <div class="sections" id="themes" aria-label="Archive themes" role="group"></div>
+    <div class="archive-grid"></div>
+  </section>
+</main>
+<footer id="contact"><a href="mailto:hello@storyofleo.com">hello@storyofleo.com</a>
+<a href="https://www.instagram.com/leo.inframe/">Instagram</a>
+<a href="https://www.youtube.com/channel/UCnCJHFg2T2L0UHBdC-1fXsw">YouTube</a>
+<a href="https://www.tiktok.com/@leo.inframe">TikTok</a></footer>
+<dialog aria-labelledby="name">
+  <div class="bar"><span id="name"></span><button id="expand" hidden>Full screen</button><button id="close">Close ×</button></div>
+  <div id="picture"></div>
+  <div class="bar"><button id="prev">← Prev</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div>
+</dialog>
+</body></html>
