@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Work — Leo Fan</title>
 <meta name="description" content="Selected portraits, events, alpine journeys, films and a photographic archive by Leo Fan.">
 <link rel="canonical" href="https://www.storyofleo.com/portfolio.html">
@@ -17,21 +17,61 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <script src="v2-selection.js" defer></script>
 <script src="v2.js" defer></script>
+<script src="v2-nav.js" defer></script>
 </head>
 <body class="projects">
-<header id="top">
+<a class="skip-link" href="#content">Skip to content</a>
+<header id="top" class="site-header">
   <a class="brand" href="index.html">Leo Fan</a>
-  <nav aria-label="Main"><a href="portfolio.html" aria-current="page">Work</a><a href="about.html">About</a></nav>
+  <button id="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About / Journey</a>
+    <div class="site-work">
+      <a class="site-link" href="portfolio.html" aria-current="page">Work</a>
+      <details>
+        <summary>Portraits</summary>
+        <a href="portfolio.html#portraits">All portraits</a>
+        <a href="portfolio.html?project=wisteria">Wisteria</a>
+        <a href="portfolio.html?project=another-year">another year</a>
+      </details>
+      <details>
+        <summary>Events &amp; Commercial</summary>
+        <a href="portfolio.html#events">All events</a>
+        <a href="portfolio.html?project=fire-hunters">Fire Hunters</a>
+        <a href="portfolio.html?project=a-weekend-together">A Weekend Together</a>
+        <a href="portfolio.html?project=figma-event">Figma event</a>
+      </details>
+      <details>
+        <summary>Adventures &amp; Outdoors</summary>
+        <a href="portfolio.html#adventures">All adventures</a>
+        <a href="portfolio.html?project=mt-ruth">Mt. Ruth</a>
+        <a href="portfolio.html?project=jade-lake">Jade Lake</a>
+      </details>
+      <a class="site-link" href="portfolio.html#films">Films</a>
+    </div>
+    <a class="site-archive" href="portfolio.html#archive">Photographic Archive</a>
+  </nav>
 </header>
-<main>
+<dialog id="site-menu" aria-labelledby="menu-title">
+  <div class="menu-heading">
+    <h2 id="menu-title">Menu</h2>
+    <button id="menu-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+  </div>
+</dialog>
+<main id="content" tabindex="-1">
   <h1>Selected work</h1>
-  <nav class="sections" aria-label="Work sections">
+  <nav class="sections work-sections" aria-label="Work sections">
     <a href="#portraits">Portraits</a>
     <a href="#events">Events &amp; Commercial</a><a href="#adventures">Adventures &amp; Outdoors</a>
     <a href="#films">Films</a><a href="#archive">Photographic archive</a>
   </nav>
   <section id="selected" aria-label="Selected work"></section>
-  <section id="index" aria-label="Project index"></section>
+  <section id="index" aria-label="Project index">
+    <section id="portraits"><h2>Portraits</h2></section>
+    <section id="events"><h2>Events &amp; Commercial</h2></section>
+    <section id="adventures"><h2>Adventures &amp; Outdoors</h2></section>
+  </section>
   <section id="films"><h2>Films</h2>
     <div class="films">
       <div><video controls playsinline preload="none" poster="assets/minute-of-storytelling-poster.jpg" aria-label="A minute of storytelling preview" src="assets/video/minute-of-storytelling-preview.mp4"></video>
@@ -51,7 +91,7 @@
 <a href="https://www.instagram.com/leo.inframe/">Instagram</a>
 <a href="https://www.youtube.com/channel/UCnCJHFg2T2L0UHBdC-1fXsw">YouTube</a>
 <a href="https://www.tiktok.com/@leo.inframe">TikTok</a></footer>
-<dialog aria-labelledby="name">
+<dialog id="viewer" aria-labelledby="name">
   <div class="bar"><span id="name"></span><button id="expand" hidden>Full screen</button><button id="close">Close ×</button></div>
   <div id="picture"></div>
   <div class="bar"><button id="prev">← Prev</button><span id="count" aria-live="polite"></span><button id="next">Next →</button></div>

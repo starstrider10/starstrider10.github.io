@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The story so far — Leo Fan</title>
 <meta name="description" content="Leo Fan, photographer, filmmaker and University of Washington student in Seattle.">
 <link rel="canonical" href="https://www.storyofleo.com/about.html">
@@ -15,25 +15,61 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="v2.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<script src="v2-nav.js" defer></script>
 </head>
 <body class="projects">
-<header id="top">
+<a class="skip-link" href="#content">Skip to content</a>
+<header id="top" class="site-header">
   <a class="brand" href="index.html">Leo Fan</a>
-  <nav aria-label="Main"><a href="portfolio.html">Work</a><a href="about.html" aria-current="page">About</a></nav>
+  <button id="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Menu <span aria-hidden="true">+</span></button>
+  <nav id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html" aria-current="page">About / Journey</a>
+    <div class="site-work">
+      <a class="site-link" href="portfolio.html">Work</a>
+      <details>
+        <summary>Portraits</summary>
+        <a href="portfolio.html#portraits">All portraits</a>
+        <a href="portfolio.html?project=wisteria">Wisteria</a>
+        <a href="portfolio.html?project=another-year">another year</a>
+      </details>
+      <details>
+        <summary>Events &amp; Commercial</summary>
+        <a href="portfolio.html#events">All events</a>
+        <a href="portfolio.html?project=fire-hunters">Fire Hunters</a>
+        <a href="portfolio.html?project=a-weekend-together">A Weekend Together</a>
+        <a href="portfolio.html?project=figma-event">Figma event</a>
+      </details>
+      <details>
+        <summary>Adventures &amp; Outdoors</summary>
+        <a href="portfolio.html#adventures">All adventures</a>
+        <a href="portfolio.html?project=mt-ruth">Mt. Ruth</a>
+        <a href="portfolio.html?project=jade-lake">Jade Lake</a>
+      </details>
+      <a class="site-link" href="portfolio.html#films">Films</a>
+    </div>
+    <a class="site-archive" href="portfolio.html#archive">Photographic Archive</a>
+  </nav>
 </header>
-<main class="memoir">
+<dialog id="site-menu" aria-labelledby="menu-title">
+  <div class="menu-heading">
+    <h2 id="menu-title">Menu</h2>
+    <button id="menu-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+  </div>
+</dialog>
+<main id="content" tabindex="-1" class="memoir">
   <h1>The story so far.</h1>
   <p class="intro">I’m Leo, a Seattle-based University of Washington student, photographer, and filmmaker. I make portraits and personal films, and photograph the people and places I spend time with.</p>
   <figure><img src="assets/photos/p30fd9205a3b4ab97-1440.webp" srcset="assets/photos/p30fd9205a3b4ab97-480.webp 480w, assets/photos/p30fd9205a3b4ab97-960.webp 960w, assets/photos/p30fd9205a3b4ab97-1440.webp 1440w, assets/photos/p30fd9205a3b4ab97-2000.webp 2000w" sizes="94vw" width="3000" height="1687" alt="Leo in an orange jacket looking back on a beach at blue and pink twilight"></figure>
   <nav class="sections" aria-label="Chapters"><a href="#beyond-camera">01 / Travel &amp; outdoors</a><a href="#approach">02 / Photography &amp; film</a></nav>
   <article id="beyond-camera">
     <figure><img loading="lazy" src="assets/about-rainbow-1440.webp" srcset="assets/about-rainbow-480.webp 480w, assets/about-rainbow-960.webp 960w, assets/about-rainbow-1440.webp 1440w" sizes="(max-width:760px) 92vw, 54vw" width="2000" height="1333" alt="Leo looking up beside the water"></figure>
-    <div>01 / Travel &amp; outdoors<h2 class="project-title">Time outside.</h2>
+    <div data-journey-text>01 / Travel &amp; outdoors<h2 class="project-title">Time outside.</h2>
     <p>Travel and time outdoors are part of the life I want to build. Photography gives me a way to pay attention to the people I meet and the places I pass through.</p>
     <a href="portfolio.html#adventures">Outdoor photographs →</a></div>
   </article>
   <article id="approach">
-    <div>02 / Photography &amp; film<h2 class="project-title">Let the work speak.</h2>
+    <div data-journey-text>02 / Photography &amp; film<h2 class="project-title">Let the work speak.</h2>
     <p>I’d rather let the work speak for itself. A close portrait, a wider landscape, a moment in motion—each offers a different way into a story. This is where I bring those pieces together.</p>
     <a href="portfolio.html#films">Films →</a></div>
     <figure><a href="portfolio.html?project=deception"><img loading="lazy" src="assets/photos/p0747a73da611fa21-960.webp" width="1333" height="2000" alt="A boat cuts a white trail through the water. View Deception in the archive."></a></figure>

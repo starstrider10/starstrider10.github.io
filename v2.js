@@ -1,5 +1,6 @@
 const work = document.querySelector('#work');
-const viewer = document.querySelector('dialog');
+const viewer = document.querySelector('#viewer');
+const siteMenu = document.querySelector('#site-menu');
 const picture = document.querySelector('#picture');
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
@@ -173,14 +174,14 @@ picture.ontouchend = e => {
   if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY-start.clientY)) show(dx < 0 ? 1 : -1);
 };
 
-function opener(index, markup) {
+function opener(index, markup, start = 0) {
   const button = document.createElement('button');
   button.setAttribute('aria-haspopup','dialog');
   button.innerHTML = markup;
   button.dataset.project = selection[index][3];
   button.onclick = () => {
     history.pushState({fromGallery:true},'',location.href);
-    openProject(index,button);
+    openProject(index,button,start);
   };
   return button;
 }
@@ -247,30 +248,39 @@ window.addEventListener('popstate',restore);
 function postcard() {
   const button = document.createElement('button');
   button.className = 'postcard';
-  button.innerHTML = '<video muted loop playsinline preload="none" poster="assets/photos/jingfan.webp" aria-hidden="true"></video><span class="label"></span>';
+  button.innerHTML = '<video muted loop playsinline preload="none" poster="assets/photos/jingfan-hd.jpg" aria-hidden="true"></video><span class="label"></span>';
   const clip = button.firstChild;
   let visible = false;
   let enabled = !reduced.matches;
   let ready = false;
-  // Defer the second video until the visitor reaches the postcard.
+  let usedFallback = false;
+  // ponytail: keep initial Home poster-only until scrolling or explicit Play.
   function readyToPlay() {
     ready = true;
     update();
   }
   window.addEventListener('scroll',readyToPlay,{once:true,passive:true});
-  setTimeout(readyToPlay,3200);
   function label() {
     const action = clip.paused ? 'Play' : 'Pause';
     button.lastChild.textContent = action;
     button.setAttribute('aria-label',action+' moving postcard of prayer flags');
   }
   function update() {
-    if (!ready || !visible || !enabled || document.hidden || viewer.open) return clip.pause();
-    if (!clip.src) clip.src = 'assets/photos/jingfan.mp4';
+    if (!ready || !visible || !enabled || document.hidden || viewer.open || siteMenu.open) return clip.pause();
+    // ponytail: choose once when visible, using actual display pixels.
+    if (!clip.src) clip.src = clip.clientWidth * devicePixelRatio > 1280
+      ? 'assets/photos/jingfan-1920.mp4' : 'assets/photos/jingfan-1280.mp4';
     clip.play().catch(label);
   }
   label();
   clip.onplay = clip.onpause = label;
+  clip.onerror = () => {
+    // Keep the poster and allow one fallback if the high rendition cannot load.
+    if (usedFallback || !clip.src.endsWith('jingfan-1920.mp4')) return;
+    usedFallback = true;
+    clip.src = 'assets/photos/jingfan-1280.mp4';
+    update();
+  };
   button.onclick = () => {
     ready = true;
     enabled = clip.paused;
@@ -278,6 +288,7 @@ function postcard() {
   };
   reduced.addEventListener('change', () => { enabled = !reduced.matches; update(); });
   document.addEventListener('visibilitychange',update);
+  siteMenu.addEventListener('site-menu-change',update);
   new MutationObserver(update).observe(viewer,{attributes:true,attributeFilter:['open']});
   new IntersectionObserver(([entry]) => {
     visible = entry.intersectionRatio >= .25;
@@ -290,12 +301,15 @@ function gallery() {
   homepage.forEach(([slug,chosen], order) => {
     const index = bySlug(slug);
     const [title] = selection[index];
-    const button = opener(index, '<span class="label">'+title+'</span>');
     const position = selection[index][2].findIndex(([id]) => id === chosen);
+    const repeat = work.querySelector('[data-project="'+slug+'"]');
+    const button = opener(index, '<span class="label">'+title+'</span>', repeat ? position+1 : 0);
     const cover = photo(index,Math.max(0,position));
     if (order < 3) cover.loading = 'eager';
     if (order%3 !== 2) cover.sizes = '(max-width:760px) 45vw, 31vw';
-    if (['Mt. Ruth','Mt. Baker','Jimmy','Jade Lake'].includes(title)) cover.style.objectPosition = '68% center';
+    // ponytail: keep the subject inside narrow portrait crops.
+    const focus = {jimmy:33, 'mt-baker':repeat ? 54 : 40, 'mt-ruth':68, 'jade-lake':68};
+    if (focus[slug]) cover.style.objectPosition = focus[slug]+'% center';
     button.prepend(cover);
     work.append(button);
     if (order === 2) work.append(postcard());
@@ -335,11 +349,6 @@ function projectIndex() {
     cover.prepend(image);
     article.prepend(cover);
     main.append(article);
-  }
-  const index = document.querySelector('#index');
-  const groups = {portraits:'Portraits',events:'Events & Commercial',adventures:'Adventures & Outdoors'};
-  for (const [key,label] of Object.entries(groups)) {
-    index.insertAdjacentHTML('beforeend','<section id="'+key+'"><h2>'+label+'</h2></section>');
   }
   function move(x,y) {
     preview.style.left = Math.max(8,Math.min(innerWidth-328,x+25))+'px';
