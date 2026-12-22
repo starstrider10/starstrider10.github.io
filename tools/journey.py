@@ -55,20 +55,27 @@ def photograph(group):
     return f'<figure class="{kind}"{size}><div>{"".join(images)}</div>{label}</figure>'
 
 
-def pictures(chapter, after):
-    return ''.join(photograph(g) for g in groups if (g['chapter'], g['after']) == (chapter, after))
+blurbs = (content / 'blurbs.md').read_text().strip().split('\n\n')
+assert len(blurbs) == len(chapters)
+highlights = [
+    focal[0], 'School was always a chore I excelled at,', 'Two days after graduating, I left for Taiwan to backpack alone.',
+    'deep down, I am an artist.', focal[5], 'Much of what I consider my education happened outside the university itself.',
+    'Like technology, money is an instrument of agency', focal[8],
+    "There is no guide to how to live my life, because it's my own."
+]
 
 
 # ponytail: static HTML stays readable without script or a runtime content request.
 book = [f"""<main id="content" tabindex="-1">
-<div id="reader" role="region" aria-label="Journey" tabindex="0">
+<div id="reader" role="region" aria-label="Journey">
+<div class="entrance">
 <section id="opening" aria-labelledby="book-title" tabindex="-1">
-{pictures(0, 0)}
+{''.join(photograph(g) for g in groups if g['chapter'] == 0)}
 <div class="jacket"><small>{escape(edition)} · Leo Fan</small>
 <h1 id="book-title">{escape(title)}</h1>
 <p>{escape(subtitle.strip('*'))}</p>
 <small>{escape(description)}</small></div>
-</section>"""]
+<a class="begin" href="#chapter-01">Begin →</a></section></div>"""]
 links = ['<a href="#opening">00 Opening</a>']
 for number, chapter in enumerate(chapters, 1):
     heading, *paragraphs = chapter.split('\n\n')
@@ -80,14 +87,14 @@ for number, chapter in enumerate(chapters, 1):
     tag = f' id="{alias}"' if alias else ''
     book.append(f'<div class="chapter-title"{tag}><div data-journey-text>'
                 f'<small>Chapter {index}</small><h2 id="title-{index}">{escape(name)}</h2></div></div>')
-    block = []
-    for pos, paragraph in enumerate(paragraphs, 1):
-        block.append(prose(paragraph))
-        photos = pictures(number, pos)
-        if photos or pos == len(paragraphs):
-            book.extend(['<div class="copy">', *block, '</div>', photos])
-            block = []
-    book.append('</article>')
+    phrase = escape(highlights[number - 1], quote=False)
+    blurb = escape(blurbs[number - 1], quote=False).replace(phrase, f'<span class="lead">{phrase}</span>')
+    book.append(f'<div class="story"><details><summary aria-describedby="title-{index}">'
+                '<span>Read full chapter</span><span>Close chapter</span></summary><div class="copy">')
+    book.extend(prose(line) for line in paragraphs)
+    book.append(f'</div></details><p class="blurb">{blurb}</p></div>')
+    frames = [photograph(group) for group in groups if group['chapter'] == number]
+    book.extend(['<div class="plates">', *frames, '</div></article>'])
 book.append('</div>')
 page = root / 'about.html'
 old = page.read_text()
@@ -100,8 +107,7 @@ book.append(f"""<div class="controls">
 {footer}</div>
 </details>
 <span id="position"></span>
-<button id="previous" aria-label="Scroll backward">←</button>
-<button id="next" aria-label="Scroll forward">→</button>
+<button id="expand">Expand all chapters</button>
 </div>
 </main>
 </body></html>""")

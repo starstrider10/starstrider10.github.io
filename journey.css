@@ -1,5 +1,5 @@
 body { --bar:calc(58px + env(safe-area-inset-bottom)); padding-bottom:var(--bar); color:#e5e0d9 }
-#reader { max-width:700px; margin:auto; overflow-wrap:anywhere }
+#reader { max-width:1800px; margin:auto; overflow-wrap:anywhere }
 #reader:focus-visible { outline:1px solid #bda889; outline-offset:-2px }
 #reader :is(article,section):focus { outline:none }
 #opening { padding-block:6vw; color:#fffaf1 }
@@ -15,7 +15,7 @@ body { --bar:calc(58px + env(safe-area-inset-bottom)); padding-bottom:var(--bar)
 .copy p + p { margin-top:1em }
 .accent { display:block; font:italic 1.62em/1.22 Georgia,serif; letter-spacing:-.025em; color:#e1c7a2; text-wrap:pretty }
 .accent:not(:only-child) { margin: .55em 0 }
-#reader figure { margin:3.6rem 0 }
+#reader figure { margin:0 }
 #reader article img { width:100%; height:auto; max-height:none; margin:0; object-position:center }
 figcaption { color:#c6c0b8; font:400 13px/1.55 'IBM Plex Mono',monospace; margin-top:14px; max-width:54ch }
 .sequence div { display:grid; grid-template-columns:1fr 1fr; gap:8px }
@@ -27,48 +27,75 @@ figcaption { color:#c6c0b8; font:400 13px/1.55 'IBM Plex Mono',monospace; margin
 #chapters[open] summary::after { content:'  −' }
 #chapters summary:focus-visible { outline:2px solid }
 #position { flex:1; min-width:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; color:#bcb6ae; margin:0 3vw }
-.controls button { display:none; height:46px; width:48px; font-size:23px }
+.controls button { display:none; height:46px; font-size:13px }
 .ready .controls button { display:block }
 .controls button:disabled { opacity:.35; cursor:default }
 .contents { position:absolute; bottom:100%; left:0; width:min(100%,510px); padding:16px max(4vw,env(safe-area-inset-left)); max-height:calc(100dvh - var(--bar) - 72px - env(safe-area-inset-top)); overflow:auto; overscroll-behavior:contain; background:#151513; border:1px solid #403d38; box-shadow:0 -8px 40px #0004 }
 .contents nav { display:grid; font-size:14px; gap:0 }
 .contents a { display:block; min-height:44px; padding:12px 0 }
 .contents footer { margin-top:12px; padding:8px 0; gap:0 14px }
+
+@media(min-width:1100px) {
+#opening { position:relative; display:flex; align-items:end; flex:none; width:100%; padding:min(5.5%,6vh); isolation:isolate }
+#opening img,#opening::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:40% 50%; margin:0; z-index:-2 }
+#opening::after { content:''; z-index:-1; background:linear-gradient(0deg,#060709c9,transparent 64%),linear-gradient(60deg,#08091377,transparent 60%) }
+h1#book-title { font-size:clamp(68px,min(8.2vw,15vh),155px); margin-top:22px }
+}
+.begin { display:inline-flex; align-items:center; min-height:46px; text-decoration:underline; text-underline-offset:6px }
+#reader { overflow:clip }
+#reader article { padding:clamp(36px,5vw,88px) 4%; margin:0; display:grid; grid-template-columns: 1fr 1.12fr; gap:28px 5%; align-items:start }
+.chapter-title h2 { font-size:clamp(36px,4.2vw,76px); margin:16px 0 0 }
+.story { min-width:0 }
+.story summary { display:flex; align-items:center; min-height:44px; width:fit-content; font-size:13px; cursor:pointer; border-bottom:1px solid #806e56; margin-bottom:18px }
+.story summary::-webkit-details-marker { display:none }
+.story summary::after { content:'＋'; margin-left:16px }
+.story details[open] summary::after { content:'−' }
+.story details[open] + .blurb,.story details[open] summary span:first-child,.story details:not([open]) summary span:last-child { display:none }
+.story .blurb,.story .copy p { max-width:58ch; margin-inline:0; font-size:clamp(18px,1.45vw,22px); line-height:1.5 }
+.story .blurb { margin-block:0 }
+.lead { color:#e1c7a2; font-size:1.45em; font-style:italic; line-height:1.15; letter-spacing:-.02em }
+.plates { grid-column:1/-1; display:flex; align-items:center; gap:1.4vw; justify-content:center }
+.plates:empty { display:none }
+.plates figure { flex:var(--ratio,1.6) 1 0; min-width:0; max-width:var(--cap,100%) }
+.plates figure:nth-child(even) { align-self:flex-end }
+.plates figcaption { font-size:12px; margin-top:9px }
+#chapter-01 .plates figure:first-child,#chapter-05 .plates figure:last-child { flex-grow:2.4 }
+#chapter-04 .plates figure:first-child { flex-grow:.52 }
+#chapter-04 .plates .sequence { flex-grow:2.5 }
+#chapter-09 .plates figure:last-child { flex-grow:2.65 }
+
+
 @media(min-width:1100px) {
   body { padding-inline:var(--rail-width) 0 }
-  body:not(.wide) #content { padding-inline:4vw }
+  body #content { padding-top:0 }
+  #opening { height:calc(100svh - var(--bar)); justify-content:space-between }
+  #opening .begin { flex:none }
+  .slide .entrance { height:calc(165svh - var(--bar)) }
+  .slide #opening { position:sticky; top:0; transform:translateX(var(--shift,0%)); z-index:1 }
+  .slide #chapter-01 { margin-top:calc(var(--bar) - 100svh); transform:translateX(calc(100% + var(--shift,0%))) }
+  #reader article:nth-of-type(even) .chapter-title { grid-column:2; grid-row:1 }
 }
 @media(max-width:1099px) {
-  #reader { padding-inline:2vw }
-  #opening img { width:calc(100% + 4vw); margin-inline:-2vw }
-  #opening { padding-bottom:0 }
-  #reader article:first-of-type { margin-top:7vh }
-  #position { text-align:center }
+  #reader article,#reader article:has(details[open]) { display:block; padding:38px 2% }
+
+  .chapter-title h2 { margin:10px 0 }
+  .story { margin-bottom:24px }
+  .plates { display:grid; grid-template-columns:1fr 1fr; gap:18px 12px }
+  .plates figure:only-child,.plates figure:last-child:nth-child(odd),#chapter-01 .plates figure:first-child,.plates .sequence { grid-column:1/-1 }
+  #chapter-01 .plates figure:last-child { grid-column:auto }
+  #chapter-09 .plates { grid-template-columns:1fr 1.8fr }
+  #chapter-04 .plates figure:first-child { width:66%; justify-self:center }
+  #position { font-size:11px; margin-inline:auto; text-align:center }
+  .controls,.controls button { font-size:12px }
+  #opening { padding-bottom:12px }
+  #opening img { margin-bottom:24px }
+  #opening h1 { margin-top:8px }
+  .jacket p { margin-bottom:12px }
 }
-/* ponytail: compact windows and script-free browsers keep normal document flow. */
-.wide #content { padding:0 }
-.wide #reader { --height:calc(100dvh - var(--bar)); display:flex; max-width:none; height:var(--height); overflow:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#766d61 transparent }
-.wide #opening { position:relative; display:flex; align-items:end; flex:none; width:100%; padding:min(5.5%,6vh); isolation:isolate }
-.wide #opening img,.wide #opening::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:40% 50%; margin:0; z-index:-2 }
-.wide #opening::after { content:''; z-index:-1; background:linear-gradient(0deg,#060709c9,transparent 64%),linear-gradient(60deg,#08091377,transparent 60%) }
-.wide h1#book-title { font-size:clamp(68px,min(8.2vw,15vh),155px); margin-top:22px }
-.wide #reader article { display:flex; flex:none; gap:5vw; align-items:center; padding:0 5vw; margin:0; border:0; border-left:1px solid #393734 }
-.wide article > * { flex:none }
-.wide .chapter-title { width:clamp(300px,27vw,500px) }
-.wide .chapter-title h2 { font-size:clamp(46px,min(4.8vw,9vh),92px); margin-bottom:0 }
-.wide .copy { width:clamp(390px,32vw,560px); column-count:1; column-fill:auto; column-gap:5vw; max-height:calc(var(--height) - 11vh); margin-right:var(--extra,0px) }
-.wide .copy p { font-size:clamp(18px,1.36vw,23px); max-width:none; line-height:1.54 }
-.wide #reader figure { margin:0; width:max-content; max-width:56vw }
-.wide #reader .single { width:min(var(--cap),56vw,calc(60vh * var(--ratio))) }
-.wide #reader article img { height:auto; width:100% }
-.wide #reader .sequence div { width:min(54vw,84vh); gap:14px }
-.wide #reader .sequence img { width:100% }
-.wide figcaption { max-width:58ch }
-.wide article:last-child { padding-right:9vw }
-@media(prefers-reduced-motion:reduce) { .journey-reveal { animation:none } }
 body:not(.ready) #content { display:flex; flex-direction:column }
 body:not(.ready) .controls { position:static; order:-1; display:block; height:auto }
 body:not(.ready) .contents { position:static; max-height:none }
-@media(max-width:1099px) {
-  #reader .single { max-width:var(--cap); margin-inline:auto }
+@media(prefers-reduced-motion:no-preference) {
+  .arrive { animation:arrive .45s ease-out }
+  @keyframes arrive { from { opacity:.78; transform:translateY(5px) } }
 }
