@@ -1,0 +1,74 @@
+body { --bar:calc(58px + env(safe-area-inset-bottom)); padding-bottom:var(--bar); color:#e5e0d9 }
+#reader { max-width:700px; margin:auto; overflow-wrap:anywhere }
+#reader:focus-visible { outline:1px solid #bda889; outline-offset:-2px }
+#reader :is(article,section):focus { outline:none }
+#opening { padding-block:6vw; color:#fffaf1 }
+#opening img { margin-bottom:9vw }
+#opening h1 { margin:16px 0 4px; font-size:clamp(46px,12vw,86px); line-height:1 }
+.jacket p { margin:0 0 26px; font:italic clamp(24px,5vw,38px)/1.4 Georgia,serif }
+#reader small { font:400 12px/1.6 'IBM Plex Mono',monospace; letter-spacing:.05em }
+.chapter-title small { color:#c6ae8d; text-transform:uppercase; letter-spacing:.14em }
+#reader article { display:block; padding:9vh 0; margin-top:8vh; border-color:#403d38 }
+.chapter-title { scroll-margin-top:88px }
+.chapter-title h2 { font-size:clamp(41px,9vw,72px); line-height:1.04; margin:18px 0 1em; text-wrap:balance }
+.copy p { font:400 clamp(19px,2.6vw,22px)/1.58 Georgia,serif; max-width:56ch; margin:0 auto; orphans:2; widows:2 }
+.copy p + p { margin-top:1em }
+.accent { display:block; font:italic 1.62em/1.22 Georgia,serif; letter-spacing:-.025em; color:#e1c7a2; text-wrap:pretty }
+.accent:not(:only-child) { margin: .55em 0 }
+#reader figure { margin:3.6rem 0 }
+#reader article img { width:100%; height:auto; max-height:none; margin:0; object-position:center }
+figcaption { color:#c6c0b8; font:400 13px/1.55 'IBM Plex Mono',monospace; margin-top:14px; max-width:54ch }
+.sequence div { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.controls { position:fixed; z-index:3; inset:auto 0 0 var(--rail-width,0px); height:var(--bar); display:flex; align-items:center; padding:0 max(3vw,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(3vw,env(safe-area-inset-left)); background:#0b0b0b; border-top:1px solid #383632; font-size:13px }
+.progress { position:absolute; inset:-1px auto auto 0; height:2px; background:#d8b88c }
+#chapters summary { cursor:pointer; list-style:none; padding:14px 4px; min-height:46px }
+#chapters summary::-webkit-details-marker { display:none }
+#chapters summary::after { content:'  +'; color:#dec5a3 }
+#chapters[open] summary::after { content:'  −' }
+#chapters summary:focus-visible { outline:2px solid }
+#position { flex:1; min-width:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; color:#bcb6ae; margin:0 3vw }
+.controls button { display:none; height:46px; width:48px; font-size:23px }
+.ready .controls button { display:block }
+.controls button:disabled { opacity:.35; cursor:default }
+.contents { position:absolute; bottom:100%; left:0; width:min(100%,510px); padding:16px max(4vw,env(safe-area-inset-left)); max-height:calc(100dvh - var(--bar) - 72px - env(safe-area-inset-top)); overflow:auto; overscroll-behavior:contain; background:#151513; border:1px solid #403d38; box-shadow:0 -8px 40px #0004 }
+.contents nav { display:grid; font-size:14px; gap:0 }
+.contents a { display:block; min-height:44px; padding:12px 0 }
+.contents footer { margin-top:12px; padding:8px 0; gap:0 14px }
+@media(min-width:1100px) {
+  body { padding-inline:var(--rail-width) 0 }
+  body:not(.wide) #content { padding-inline:4vw }
+}
+@media(max-width:1099px) {
+  #reader { padding-inline:2vw }
+  #opening img { width:calc(100% + 4vw); margin-inline:-2vw }
+  #opening { padding-bottom:0 }
+  #reader article:first-of-type { margin-top:7vh }
+  #position { text-align:center }
+}
+/* ponytail: compact windows and script-free browsers keep normal document flow. */
+.wide #content { padding:0 }
+.wide #reader { --height:calc(100dvh - var(--bar)); display:flex; max-width:none; height:var(--height); overflow:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#766d61 transparent }
+.wide #opening { position:relative; display:flex; align-items:end; flex:none; width:100%; padding:min(5.5%,6vh); isolation:isolate }
+.wide #opening img,.wide #opening::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:40% 50%; margin:0; z-index:-2 }
+.wide #opening::after { content:''; z-index:-1; background:linear-gradient(0deg,#060709c9,transparent 64%),linear-gradient(60deg,#08091377,transparent 60%) }
+.wide h1#book-title { font-size:clamp(68px,min(8.2vw,15vh),155px); margin-top:22px }
+.wide #reader article { display:flex; flex:none; gap:5vw; align-items:center; padding:0 5vw; margin:0; border:0; border-left:1px solid #393734 }
+.wide article > * { flex:none }
+.wide .chapter-title { width:clamp(300px,27vw,500px) }
+.wide .chapter-title h2 { font-size:clamp(46px,min(4.8vw,9vh),92px); margin-bottom:0 }
+.wide .copy { width:clamp(390px,32vw,560px); column-count:1; column-fill:auto; column-gap:5vw; max-height:calc(var(--height) - 11vh); margin-right:var(--extra,0px) }
+.wide .copy p { font-size:clamp(18px,1.36vw,23px); max-width:none; line-height:1.54 }
+.wide #reader figure { margin:0; width:max-content; max-width:56vw }
+.wide #reader .single { width:min(var(--cap),56vw,calc(60vh * var(--ratio))) }
+.wide #reader article img { height:auto; width:100% }
+.wide #reader .sequence div { width:min(54vw,84vh); gap:14px }
+.wide #reader .sequence img { width:100% }
+.wide figcaption { max-width:58ch }
+.wide article:last-child { padding-right:9vw }
+@media(prefers-reduced-motion:reduce) { .journey-reveal { animation:none } }
+body:not(.ready) #content { display:flex; flex-direction:column }
+body:not(.ready) .controls { position:static; order:-1; display:block; height:auto }
+body:not(.ready) .contents { position:static; max-height:none }
+@media(max-width:1099px) {
+  #reader .single { max-width:var(--cap); margin-inline:auto }
+}

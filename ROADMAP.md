@@ -1,6 +1,12 @@
 # Story of Leo — Roadmap
 
-Updated: 2026-12-04. Owner approved current changes for publication; deployment verification pending.
+## 2026-12-22 · Journey first edition
+“Looking back.” replaces the short About text at `about.html`. First edition contains nine chapters, 37 images and 22 captions. Owner authorized publication after release checks.
+
+Edit prose in `_journey/manuscript.md`. Edit placement, frame references, alt text and captions in `_journey/photographs.json`. Chapter 0 is the opening. Other placements count paragraphs from 1 within each chapter. Groups at the same position follow file order. Use only approved, sanitized web copies. Run `python3 tools/journey.py` to regenerate About, then `python3 tools/preview.py` for a separate static preview. Keep source originals and private records outside Git.
+
+Local checks passed for complete text, captions, image metadata, mobile and desktop reading, keyboard, links, reduced motion, no-script fallback and existing V2 navigation and gallery behavior in Chromium and WebKit. Four obsolete V1 checks fail identically on the previous release. Physical iPhone Safari and VoiceOver remain pending. Confirm GitHub Pages and live content separately after push.
+
 
 ## December 4 — Kaua and desktop caption cleanup
 
