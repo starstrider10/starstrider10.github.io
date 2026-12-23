@@ -6,7 +6,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ('index.html','portfolio.html','about.html','services.html','gallery.html','journal.html','v2.html')
-FILES = (*PAGES,'v2.js','v2-nav.js','v2-selection.js','v2.css','journey.css','journey.js','sitemap.xml','favicon.svg','CNAME')
+FILES = (*PAGES,'analytics.js','v2.js','v2-nav.js','v2-selection.js','v2.css','journey.css','journey.js','sitemap.xml','favicon.svg','CNAME')
 
 
 def files():
