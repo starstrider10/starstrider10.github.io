@@ -1,4 +1,4 @@
-the prayer flags carry my whispers on the wind. i breathein, then I exhale. every breath is momentous, unforgettable. every step, towards the returning. every thought thankful and every wish, true.
+the prayer flags carry my whispers on the wind. i breathe in, then I exhale. every breath is momentous, unforgettable. every step, towards the returning. every thought thankful and every wish, true.
 
 shangri-la is a place born of feeling and dream. i know now what it means to exist at 3300m high on this earth. it challenged my preconceptions on what it means to be alive, to be healthy and strong. my own body's oxygen intake betraying me as I continued to venture higher and higher.
 
