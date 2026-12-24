@@ -12,6 +12,7 @@ exclude:
   - sync_cloudinary.py
   - WEBSITE_V2_SPEC.md
   - tools
+  - _journal
   - output
   - generated_images
   - practice.html

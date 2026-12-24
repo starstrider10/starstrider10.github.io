@@ -1,0 +1,28 @@
+.journal { max-width:1220px; margin:auto; padding-bottom:clamp(42px,8vw,112px); color:#efeae3 }
+.journal h1 { font-weight:400; line-height:1.02; max-width:18ch; margin:clamp(18px,4vw,55px) 0 18px }
+.journal h2 { font:400 clamp(28px,4vw,55px)/1.1 Georgia,serif; margin:10px 0 }
+.journal figure { margin:0 }
+.journal img { display:block; width:100%; height:auto; background:#171512 }
+.journal figcaption,.journal-meta { font:400 12px/1.5 'IBM Plex Mono',monospace; color:#c9bdae; margin:14px 0 0 }
+.journal-description { font:400 clamp(18px,2vw,24px)/1.5 Georgia,serif; color:#ccc4bb; margin:0 0 28px }
+.journal-listing { width:min(100%,1000px); margin:34px 0 54px auto }
+.journal-listing img { aspect-ratio:1.9; object-fit:cover }
+.journal-listing a { display:block }
+.journal-listing a:hover h2 { text-decoration:underline; text-underline-offset:6px }
+.journal-back { display:inline-flex; min-height:44px; align-items:center; text-underline-offset:4px }
+.essay > figure { margin:clamp(25px,5vw,72px) 0 }
+.essay-copy { max-width:36em; margin:clamp(25px,5vw,70px) auto; font:400 clamp(19px,2.1vw,25px)/1.57 Georgia,serif }
+.journal-focal { color:#e5c69d; font-size:1.3em }
+.essay-plates { margin:clamp(24px,5vw,75px) 0 }
+.essay-plates.solo figure { width:min(84%,820px); margin-left:auto }
+.essay-plates.solo:nth-of-type(odd) figure { margin-left:0 }
+.essay-plates.pair { display:grid; grid-template-columns:1.45fr 1fr; align-items:end; gap:clamp(12px,5vw,70px) }
+.essay-plates.pair figure:last-child { margin-bottom:9% }
+@media(max-width:600px) {
+  .essay-plates.solo figure { width:97% }
+  .essay-plates.pair { grid-template-columns:1.35fr 1fr }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .essay-copy.revealed { animation:journal-arrive .5s ease-out }
+  @keyframes journal-arrive { from { opacity:.78; transform:translateY(5px) } }
+}
