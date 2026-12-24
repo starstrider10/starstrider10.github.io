@@ -218,3 +218,9 @@ dialog { padding-inline:max(4vw,env(safe-area-inset-left)) max(4vw,env(safe-area
   .journey-reveal:not(:focus-within, :target *) { animation:journey-opacity .42s ease-out }
 }
 @keyframes journey-opacity { from { opacity:.8 } to { opacity:1 } }
+
+/* ponytail: scope Dark Gallery to photography and archive surfaces. */
+body.selected-work { background:#0b0b0b; color:#e0ddd7 }
+.selected-work .archive-grid img { background:#171614 }
+.selected-work #shared-gallery { width:min(850px,100%); margin-bottom:4vw }
+.selected-work #shared-gallery button { width:100% }

@@ -5,7 +5,8 @@ import shutil
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ('index.html','portfolio.html','about.html','services.html','gallery.html','journal.html','v2.html', *(page.name for page in sorted(ROOT.glob('journal-*.html'))))
+PAGES = ('index.html','portfolio.html','about.html','services.html','gallery.html','journal.html','v2.html',
+         *(page.name for pattern in ('journal-*.html', 'share-*.html') for page in sorted(ROOT.glob(pattern))))
 FILES = (*PAGES,'analytics.js','v2.js','v2-nav.js','v2-selection.js','v2.css','journey.css','journey.js','journal.css','journal.js','sitemap.xml','favicon.svg','CNAME')
 
 
@@ -18,6 +19,8 @@ def files():
         if media.endswith('-1440.webp') and not media.startswith('assets/journey/'):
             for size in ('480','960'):
                 paths.add(media.replace('-1440.webp',f'-{size}.webp'))
+    for stem in set(re.findall(r'(assets/[\w./-]+-frame-\d+)-\d+\.webp', text)):
+        paths.update(f'{stem}-{width}.webp' for width in (480, 960, 1440))
     for key in set(re.findall(r'\bp[a-f0-9]{16}\b',text)):
         images = list((ROOT / 'assets/photos').glob(key+'-*.webp'))
         if not images:

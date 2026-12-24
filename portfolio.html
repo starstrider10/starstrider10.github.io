@@ -1,15 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+  // ponytail: keep legacy project links working without indexing the sharing pages.
+  const sharedProject = new URLSearchParams(location.search).get('project');
+  if (['wiux-panel', 'women-in-ux', 'figma-event'].includes(sharedProject)) {
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, follow';
+    document.head.append(robots);
+  }
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Work — Leo Fan</title>
-<meta name="description" content="Selected portraits, events, alpine journeys, films and a photographic archive by Leo Fan.">
+<meta name="description" content="Selected travel and outdoor photography, portraits, events, films and a photographic archive by Leo Fan.">
 <link rel="canonical" href="https://www.storyofleo.com/portfolio.html">
 <link rel="icon" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work — Leo Fan">
-<meta property="og:description" content="Selected portraits, events, alpine journeys, films and a photographic archive by Leo Fan.">
+<meta property="og:description" content="Selected travel and outdoor photography, portraits, events, films and a photographic archive by Leo Fan.">
 <meta property="og:url" content="https://www.storyofleo.com/portfolio.html">
 <meta property="og:image" content="https://www.storyofleo.com/assets/photography-fire-hunters-preview-v1.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -26,7 +36,7 @@
 <script src="v2-nav.js" defer></script>
 <script src="analytics.js" defer></script>
 </head>
-<body class="projects">
+<body class="projects selected-work">
 <a class="skip-link" href="#content">Skip to content</a>
 <header id="top" class="site-header">
   <a class="brand" href="index.html">Leo Fan</a>
@@ -38,6 +48,12 @@
     <div class="site-work">
       <a class="site-link" href="portfolio.html" aria-current="page">Work</a>
       <details>
+        <summary>Travel &amp; Outdoors</summary>
+        <a href="portfolio.html#adventures">All travel &amp; outdoors</a>
+        <a href="portfolio.html?project=mt-ruth">Ruth Mountain</a>
+        <a href="portfolio.html?project=jade-lake">Jade Lake</a>
+      </details>
+      <details>
         <summary>Portraits</summary>
         <a href="portfolio.html#portraits">All portraits</a>
         <a href="portfolio.html?project=wisteria">Wisteria</a>
@@ -48,13 +64,7 @@
         <a href="portfolio.html#events">All events</a>
         <a href="portfolio.html?project=fire-hunters">Fire Hunters</a>
         <a href="portfolio.html?project=a-weekend-together">A Weekend Together</a>
-        <a href="portfolio.html?project=figma-event">Figma event</a>
-      </details>
-      <details>
-        <summary>Adventures &amp; Outdoors</summary>
-        <a href="portfolio.html#adventures">All adventures</a>
-        <a href="portfolio.html?project=mt-ruth">Mt. Ruth</a>
-        <a href="portfolio.html?project=jade-lake">Jade Lake</a>
+
       </details>
       <a class="site-link" href="portfolio.html#films">Films</a>
     </div>
@@ -70,22 +80,22 @@
 <main id="content" tabindex="-1">
   <h1>Selected work</h1>
   <nav class="sections work-sections" aria-label="Work sections">
-    <a href="#portraits">Portraits</a>
-    <a href="#events">Events &amp; Commercial</a><a href="#adventures">Adventures &amp; Outdoors</a>
+    <a href="#adventures">Travel &amp; Outdoors</a><a href="#portraits">Portraits</a>
+    <a href="#events">Events &amp; Commercial</a>
     <a href="#films">Films</a><a href="#archive">Photographic archive</a>
   </nav>
   <section id="selected" aria-label="Selected work"></section>
   <section id="index" aria-label="Project index">
+    <section id="adventures"><h2>Travel &amp; Outdoors</h2></section>
     <section id="portraits"><h2>Portraits</h2></section>
     <section id="events"><h2>Events &amp; Commercial</h2></section>
-    <section id="adventures"><h2>Adventures &amp; Outdoors</h2></section>
   </section>
   <section id="films"><h2>Films</h2>
     <div class="films">
       <div><video controls playsinline preload="none" poster="assets/minute-of-storytelling-poster.jpg" aria-label="A minute of storytelling preview" src="assets/video/minute-of-storytelling-preview.mp4"></video>
       <h3>A minute of storytelling</h3><p>A UW student learns a useless skill to step outside a productivity cult.</p>
       <a href="https://www.youtube.com/watch?v=1FaijuGNto0">Watch on YouTube ↗</a></div>
-      <div><video controls playsinline preload="none" poster="assets/young-and-beautiful-poster.jpg" aria-label="Young and Beautiful music video preview" src="assets/video/young-and-beautiful-preview.mp4"></video>
+      <div><video controls playsinline preload="none" poster="assets/young-and-beautiful-frame-23-960.webp" aria-label="Young and Beautiful music video preview" src="assets/video/young-and-beautiful-preview.mp4"></video>
       <h3>Young and Beautiful</h3><p>Music video for a cover. Direction, filming, editing and color by Leo Fan.</p>
       <a href="https://www.youtube.com/watch?v=YpRT2H2vnTw">Watch on YouTube ↗</a></div>
     </div>

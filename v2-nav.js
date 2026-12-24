@@ -9,13 +9,11 @@
 
   // ponytail: move one navigation tree between the rail and the native dialog.
   if (typeof menu.showModal === 'function') {
-    const groups = [...nav.querySelectorAll('details')];
     function arrange() {
       if (menu.open) menu.close();
       const focused = nav.contains(document.activeElement) || document.activeElement === toggle;
       (rail.matches ? header : menu).append(nav);
       toggle.hidden = rail.matches;
-      groups.forEach(group => { group.open = rail.matches; });
       if (focused) (rail.matches ? header.querySelector('.brand') : toggle).focus();
     }
     arrange();

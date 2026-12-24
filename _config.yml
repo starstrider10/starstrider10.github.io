@@ -43,3 +43,7 @@ exclude:
   - assets/about-aero-world.png
   - assets/photos/p6ceb66f4759b072f-*
   - assets/photos/pf06f829bcc3dbbf5-*
+  - assets/portrait-projects/nicole-*
+  - assets/portrait-projects/isabella-*
+  - assets/portrait-projects/caleb-*
+  - assets/portrait-projects/kaua-*

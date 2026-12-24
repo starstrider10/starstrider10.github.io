@@ -20,35 +20,33 @@ const selection = [
     ["p7a1ad4dab897fcb2", 2000, 1333, "A performer swings fire overhead on the sand"],
     ["p866f9302f6180885", 2000, 1333, "Low arcs of flame trace a circle over the beach"]
   ], "fire-hunters", "events"],
-  ["Mt. Ruth", "North Cascades", [
+  ["Ruth Mountain", "North Cascades", [
     ["p8a9bbef1bb2ed441", 2000, 1333, "A climber following tracks from shadow into sunlight"],
-    ["p684ec892c61d634e", 2000, 1333, "A line of climbers crosses the snow at the edge of the forest"],
     ["pfd6ad357ecf68895", 2000, 1333, "A climber traverses a slope beneath broken clouds"],
     ["pbc878940bf87e968", 2000, 1333, "A lone figure climbing a pale slope"],
     ["p86029e14b84ee714", 2000, 1333, "A narrow line of tracks winds up a blue and white ridge"],
-    ["p348af13775f2e4c8", 2000, 1333, "Two people look out across the mountains"],
     ["p8a36416c581d1dad", 1333, 2000, "The climbing party resting beside their packs"],
     ["pb3744a9872961921", 2000, 1333, "A climber rests on the snow overlooking distant peaks"],
-    ["pcbfa594cf81c4402", 2000, 1333, "Snow-covered peaks in the blue hour"],
+    ["p348af13775f2e4c8", 2000, 1333, "Two people look out across the mountains"],
     ["pc2370d6306c1063a", 2000, 1333, "Twilight over the snowy North Cascades"]
   ], "mt-ruth", "adventures"],
-  ["Jimmy", "Graduation", [
+  ["the celebration of graduation.", "Graduation", [
     ["pc2425da3bc4e41c5", 2000, 1333, "A seated portrait in a sunlit university hall"],
     ["p3f42dbedc6dbfecc", 1333, 2000, "Black and white graduation portrait by a window"],
     ["p392ab6028ac9d6f0", 1333, 2000, "A graduate on the steps between stone columns"],
-    ["p132f7b27cac2d6aa", 1333, 2000, "Jimmy in his graduation stole against the trees"],
-    ["pbea812e2145c35b8", 1333, 2000, "Jimmy adjusts his stole with a smile"],
+    ["p132f7b27cac2d6aa", 1333, 2000, "A graduate in a graduation stole against the trees"],
+    ["pbea812e2145c35b8", 1333, 2000, "A graduate adjusts the stole with a smile"],
     ["p5825ad1ba56cf8e0", 1333, 2000, "Hands lift a graduation cap into the light"],
-    ["p4b7cb4ff7ea397ff", 1333, 2000, "Jimmy framed by two large trees"],
+    ["p4b7cb4ff7ea397ff", 1333, 2000, "A graduate framed by two large trees"],
     ["pd60b805a0beb0346", 2000, 1333, "A graduate in the shade of a tree beside the street"],
-    ["p7332bab654ed5588", 2000, 1333, "Jimmy crosses a sunlit lawn under a canopy of trees"],
-    ["p2efe2cdbcd9fb4c7", 1333, 2000, "Jimmy stands on an interior staircase"],
-    ["pab1d73ceaf06149e", 2000, 1333, "Jimmy looks over his shoulder in a university hall"],
-    ["pdcb84c38a3875f34", 2000, 1333, "Jimmy at the university W sculpture"]
-  ], "jimmy", "portraits"],
+    ["p7332bab654ed5588", 2000, 1333, "A graduate crosses a sunlit lawn under a canopy of trees"],
+    ["p2efe2cdbcd9fb4c7", 1333, 2000, "A graduate stands on an interior staircase"],
+    ["pab1d73ceaf06149e", 2000, 1333, "A graduate looks over his shoulder in a university hall"],
+    ["pdcb84c38a3875f34", 2000, 1333, "A graduate at the university W sculpture"]
+  ], "graduation", "portraits"],
   ["another year", "Birthday portraits", [
     ["p83e312bbe9191da4", 1333, 2000, "A small figure under the moon in a field at dusk"],
-    ["ped7d630a557939b5", 2000, 1333, "Hansen holds gold balloons against a darkening sky"],
+    ["ped7d630a557939b5", 2000, 1333, "A person holds gold balloons against a darkening sky"],
     ["p9f07ed49206e7581", 2000, 1333, "A figure leans into the last strip of light on the horizon"],
     ["pa55e2e319a3e3473", 2000, 1333, "A figure silhouetted against dusk beside airborne balloons"]
   ], "another-year", "portraits"],
@@ -64,23 +62,16 @@ const selection = [
     ["p329ef27dcdb51e48", 2000, 1333, "A backpacker follows a trail into sunlight"],
     ["p14d9b2f434788cfc", 2000, 1333, "A group resting near the trees"],
     ["p754395ff4676eee8", 2000, 1333, "Hikers crossing rocks above a glacial lake"],
-    ["p513da882f3a6110b", 2000, 1333, "A tent overlooking the water"],
-    ["p7c9c159b8c1b16c0", 2000, 1333, "Two figures on a rocky ridge"]
+    ["p513da882f3a6110b", 2000, 1333, "A tent overlooking the water"]
   ], "jade-lake", "adventures"],
   ["Mt. Baker", "Mountaineering", [
     ["pc2a72b847a08a75c", 2000, 1333, "A yellow sleeping bag in a hollow of blue ice"],
-    ["pe07f375a54b9931c", 2000, 1333, "A small pool of light in the darkness"],
-    ["pd49eabc53bfeca0c", 2000, 1333, "Climbers gather by headlamp in the dark"],
     ["pab88d1bbca49f090", 2000, 1333, "A headlamp lights a path across the snow"],
-    ["p6c7dcd9a1dc997ef", 2000, 1333, "A climber ascends a steep snow slope"],
-    ["p488371d3471b76b6", 2000, 1333, "Boots overlooking a glacier"],
     ["pe80787a7af3d7c19", 2000, 1333, "A mountaineer in blue standing above the clouds at twilight"],
     ["p4375e45ad031f330", 2000, 1333, "Four climbers stand together in pink morning light"],
     ["pc05943d8c60ec00a", 2000, 1381, "A climber lifting an axe in the pink dawn light"],
     ["p8e56ec1f56747fc2", 2000, 1333, "A dark ridge under a break in the clouds"],
-    ["p530b3e83f7b0451c", 2000, 1333, "A distant climber approaching snow-covered peaks"],
-    ["p5a8793c5f4bf2886", 2000, 1333, "A climbing party pauses on the snow"],
-    ["p601aea9f1d369f8c", 2000, 1333, "A climber pauses below a broad snowy slope"],
+    ["p6c7dcd9a1dc997ef", 2000, 1333, "A climber ascends a steep snow slope"],
     ["pa8a06622439e7c3f", 2000, 1333, "A climber looks over a snowfield and distant peaks"]
   ], "mt-baker", "adventures"],
   ["A Weekend Together", "Community retreat", [
@@ -100,49 +91,38 @@ const selection = [
     ["p0b07858919fa7a7b", 1333, 2000, "Friends gathered under pink blossoms"],
     ["p7fec6197d1497e42", 2000, 1333, "A quiet moment on the porch looking out into the trees"]
   ], "a-weekend-together", "events"],
-  ["Nicole", "Portraits", [
-    ["assets/portrait-projects/nicole-wide-walk.jpg", 1280, 720, "Nicole walking away along the path", "assets/portrait-projects/nicole-wide-walk.mp4"],
-    ["assets/portrait-projects/nicole-dscf4656-1440.webp", 1440, 960, "Nicole faces the camera by a creek framed by autumn trees"],
-    ["assets/portrait-projects/nicole-close-turn.jpg", 1280, 720, "Nicole turns away in a closer view", "assets/portrait-projects/nicole-close-turn.mp4"],
-    ["assets/portrait-projects/nicole-dscf4643-1440.webp", 1440, 960, "Nicole looks back over her shoulder beside tall reeds"]
-  ], "nicole", "portraits"],
-  ["Christie", "Portraits", [
-    ["https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/v1776312211/20260331-LEO02454-christie_vpilnj.jpg", 1200, 1796, "Christie in graduation robes on a path beneath cherry blossoms"],
-    ["https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/v1776312209/20260331-LEO02409-christie_b9fuye.jpg", 1200, 802, "Christie in profile on the lawn beneath cherry blossoms"],
-    ["https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/v1776312213/20260331-LEO02645-christie_ynp7ql.jpg", 1200, 1796, "Christie — portrait 1"],
-    ["https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/v1776312210/20260331-LEO02435-christie_b1utmx.jpg", 1200, 1796, "Christie — portrait 3"],
-    ["https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/v1776312207/20260331-LEO02395-christie_wrauru.jpg", 1200, 1796, "Christie — portrait 5"]
-  ], "christie", "portraits"],
-  ["Isabella", "Portraits", [
-    ["assets/portrait-projects/isabella-bbb04965-1440.webp", 1440, 2161, "Isabella — portrait 1"],
-    ["assets/portrait-projects/isabella-dscf4527-1440.webp", 1440, 960, "Isabella — portrait 2"],
-    ["assets/portrait-projects/isabella-bbb05093-1440.webp", 1440, 960, "Isabella — portrait 3"],
-    ["assets/portrait-projects/isabella-dscf4551-1440.webp", 1440, 960, "Isabella — portrait 4"],
-    ["assets/portrait-projects/isabella-bbb05185-1440.webp", 1440, 2161, "Isabella — portrait 5"],
-    ["assets/portrait-projects/isabella-bbb05198-1440.webp", 1440, 960, "Isabella — portrait 6"]
-  ], "isabella", "portraits"],
-  ["A Portrait of Spring", "Portraits", [
-    ["https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/v1776367252/20250331-LEO05614-anabel_tzhkoc.jpg", 1200, 800, "Close portrait of Anabel with pale blossoms softly out of focus behind her"],
-    ["https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/v1776367251/20250331-LEO05535-anabel_ju8x6c.jpg", 1200, 800, "Anabel sitting at the foot of a cherry tree beneath a broad canopy of blossoms"],
-    ["https://res.cloudinary.com/decv98oqz/image/upload/f_auto,q_auto,w_1200/v1776367251/20250331-LEO05491-anabel_dhtvvq.jpg", 1200, 800, "Anabel seen from behind beneath backlit cherry blossoms"]
-  ], "spring-portraits", "portraits"],
-  ["Caleb", "Portraits", [
-    ["assets/portrait-projects/caleb-leo01312-1440.webp", 1440, 962, "Caleb seated in a sunlit room beside plants and window blinds"],
-    ["assets/portrait-projects/caleb-leo01280-1440.webp", 1440, 962, "Caleb making coffee beside a warm lamp and wall prints"],
-    ["assets/portrait-projects/caleb-leo01278-1440.webp", 1440, 2156, "Coffee equipment and a glowing lamp, framed over Caleb’s shoulder"],
-    ["assets/portrait-projects/caleb-leo01296-1440.webp", 1440, 2156, "Caleb pouring from a metal pitcher into a cup beside the window"],
-    ["assets/portrait-projects/caleb-leo01306-1440.webp", 1440, 962, "Caleb in profile beside a cup, with sunlight across his face"],
-    ["assets/portrait-projects/caleb-leo01335-1440.webp", 1440, 962, "A cup and open notebook on a wooden table striped with sunlight"]
-  ], "caleb", "portraits"],
-  ["Kaua", "Portraits", [
-    ["assets/portrait-projects/kaua-garden-wall-1440.webp", 1440, 960, "Kaua seated on a stone wall among ferns and autumn trees"],
-    ["assets/portrait-projects/kaua-01-1440.webp", 1440, 2160, "Kaua in a green shirt beneath warm backlight in the trees"],
-    ["assets/portrait-projects/kaua-02-1440.webp", 1440, 2160, "Kaua looking upward in a burgundy sweater beneath orange leaves"],
-    ["assets/portrait-projects/kaua-grass-1440.webp", 1440, 960, "Kaua lying with arms outstretched on the grass beneath autumn trees"],
-    ["assets/portrait-projects/kaua-03-1440.webp", 1440, 2160, "Close portrait of Kaua in a burgundy sweater against golden foliage"],
-    ["assets/portrait-projects/kaua-04-1440.webp", 1440, 960, "Kaua looking aside beside a wooden railing in sunlit woodland"],
-    ["assets/portrait-projects/kaua-upside-down-1440.webp", 1440, 960, "Kaua hanging upside down from a tree branch in the park"]
-  ], "kaua", "portraits"],
+  ["elegance underneath the cherry blossoms.", "Portraits", [
+    ["assets/portrait-projects/cherry-blossoms-01-1440.webp", 1200, 1796, "A graduate on a path beneath cherry blossoms"],
+    ["assets/portrait-projects/cherry-blossoms-02-1440.webp", 1200, 802, "A graduate in profile on a lawn beneath cherry blossoms"],
+    ["assets/portrait-projects/cherry-blossoms-03-1440.webp", 1200, 1796, "A graduation portrait beneath flowering trees"],
+    ["assets/portrait-projects/cherry-blossoms-04-1440.webp", 1200, 1796, "A graduate framed by cherry blossoms"],
+    ["assets/portrait-projects/cherry-blossoms-05-1440.webp", 1200, 1796, "A graduation portrait in soft spring light"]
+  ], "cherry-blossoms", "portraits"],
+  ["the changing of seasons", "Portraits", [
+    ["assets/portrait-projects/changing-seasons-01-1440.webp", 1440, 2161, "A portrait against yellow autumn foliage"],
+    ["assets/portrait-projects/changing-seasons-02-1440.webp", 1440, 960, "A figure reaching toward green leaves"],
+    ["assets/portrait-projects/changing-seasons-03-1440.webp", 1440, 960, "A figure reclining among branches and golden leaves"],
+    ["assets/portrait-projects/changing-seasons-04-1440.webp", 1440, 960, "A portrait beneath red and orange leaves"],
+    ["assets/portrait-projects/changing-seasons-05-1440.webp", 1440, 2161, "A portrait in a dark jacket against greenery"],
+    ["assets/portrait-projects/changing-seasons-06-1440.webp", 1440, 960, "A figure in profile among leafy branches"]
+  ], "changing-seasons", "portraits"],
+  ["tea? no, I prefer coffee.", "Portraits", [
+    ["assets/portrait-projects/coffee-01-1440.webp", 1440, 962, "A person seated in a sunlit room beside plants and window blinds"],
+    ["assets/portrait-projects/coffee-02-1440.webp", 1440, 962, "A person making coffee beside a warm lamp and wall prints"],
+    ["assets/portrait-projects/coffee-03-1440.webp", 1440, 2156, "Coffee equipment and a glowing lamp, framed over a shoulder"],
+    ["assets/portrait-projects/coffee-04-1440.webp", 1440, 2156, "A person pouring from a metal pitcher into a cup beside the window"],
+    ["assets/portrait-projects/coffee-05-1440.webp", 1440, 962, "A person in profile beside a cup, with sunlight across his face"],
+    ["assets/portrait-projects/coffee-06-1440.webp", 1440, 962, "A cup and open notebook on a wooden table striped with sunlight"]
+  ], "coffee", "portraits"],
+  ["frolicking", "Portraits", [
+    ["assets/portrait-projects/frolicking-01-1440.webp", 1440, 960, "A person seated on a stone wall among ferns and autumn trees"],
+    ["assets/portrait-projects/frolicking-02-1440.webp", 1440, 2160, "A person in a green shirt beneath warm backlight in the trees"],
+    ["assets/portrait-projects/frolicking-03-1440.webp", 1440, 2160, "A person looking upward in a burgundy sweater beneath orange leaves"],
+    ["assets/portrait-projects/frolicking-04-1440.webp", 1440, 960, "A person lying with arms outstretched on the grass beneath autumn trees"],
+    ["assets/portrait-projects/frolicking-05-1440.webp", 1440, 2160, "Close portrait of a person in a burgundy sweater against golden foliage"],
+    ["assets/portrait-projects/frolicking-06-1440.webp", 1440, 960, "A person looking aside beside a wooden railing in sunlit woodland"],
+    ["assets/portrait-projects/frolicking-07-1440.webp", 1440, 960, "A person hanging upside down from a tree branch in the park"]
+  ], "frolicking", "portraits"],
   ["Environmental portraits", "Portraiture", [
     ["assets/environment-jingxi-1440.webp", 1440, 960, "Portrait in warm window light, with patterned blinds filling the surrounding scene"],
     ["assets/expedition-portrait-1440.webp", 1333, 2000, "Kyle seated on rock in an alpine landscape"],
@@ -279,12 +259,12 @@ const homepage = [
   ["deception", "p0747a73da611fa21"],
   ["mt-baker", "pc2a72b847a08a75c"],
   ["mt-ruth", "p8a9bbef1bb2ed441"],
-  ["jimmy", "pc2425da3bc4e41c5"],
+  ["graduation", "pc2425da3bc4e41c5"],
   ["jade-lake", "p329ef27dcdb51e48"],
   ["vantage", "pc4969199412a2684"],
   ["passing", "p3e5551a55bfbdaa5"],
   ["mt-baker", "p4375e45ad031f330"],
-  ["christie", null],
+  ["cherry-blossoms", null],
   ["a-weekend-together", "pc03588a990d7ca19"],
   ["mt-ruth", "p86029e14b84ee714"],
 ];

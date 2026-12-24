@@ -6,6 +6,10 @@ const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
 const expand = document.querySelector('#expand');
 const isArchive = index => selection[index][4] === 'archive';
+const unlistedProjects = new Set(['wiux-panel', 'women-in-ux', 'figma-event']);
+const hiddenProjects = new Set(['nicole', 'spring-portraits', 'ru8j9k']);
+const sharedProjectPage = document.querySelector('[data-shared-project]')?.dataset.sharedProject;
+const legacyPortraits = new Map([["jimmy", "graduation"], ["christie", "cherry-blossoms"], ["isabella", "changing-seasons"], ["caleb", "coffee"], ["kaua", "frolicking"]]);
 const bySlug = slug => selection.findIndex(entry => entry[3] === slug);
 let archiveItems = [], openerButton;
 let active, frame;
@@ -227,8 +231,15 @@ function closeProject() {
 function restore() {
   const params = new URLSearchParams(location.search);
   const slug = params.get('project');
-  const key = slug === 'life-outdoors' ? 'mt-ruth' : slug;
-  const index = bySlug(key);
+  if (!sharedProjectPage && unlistedProjects.has(slug)) {
+    const target = new URL('share-' + slug + '.html', location.href);
+    if (/^\d+$/.test(params.get('frame') || '')) target.searchParams.set('frame', params.get('frame'));
+    location.replace(target);
+    return;
+  }
+  const requested = sharedProjectPage || legacyPortraits.get(slug) || slug;
+  const key = requested === 'life-outdoors' ? 'mt-ruth' : requested;
+  const index = hiddenProjects.has(key) ? -1 : bySlug(key);
   const button = index >= 0 && document.querySelector('[data-project="'+key+'"]');
   if (button) {
     if (!history.state?.fromGallery) button.scrollIntoView({block:'center'});
@@ -308,7 +319,7 @@ function gallery() {
     if (order < 3) cover.loading = 'eager';
     if (order%3 !== 2) cover.sizes = '(max-width:760px) 45vw, 31vw';
     // ponytail: keep the subject inside narrow portrait crops.
-    const focus = {jimmy:33, 'mt-baker':repeat ? 54 : 40, 'mt-ruth':68, 'jade-lake':68};
+    const focus = {graduation:33, 'mt-baker':repeat ? 54 : 40, 'mt-ruth':68, 'jade-lake':68};
     if (focus[slug]) cover.style.objectPosition = focus[slug]+'% center';
     button.prepend(cover);
     work.append(button);
@@ -331,7 +342,7 @@ function projectIndex() {
   const main = document.querySelector('#selected');
 
   const features = [
-    ['Mt. Ruth','A single track runs from shadow into sunlight. Farther down the slope, the climbing party comes into view.'],
+    ['Ruth Mountain','A single track runs from shadow into sunlight. Farther down the slope, the climbing party comes into view.'],
     ['Fire Hunters','On the beach at Batu Ferringhi, the flames trace the movements of the performers. A commission in Malaysia.'],
     ['another year','A birthday portrait in four frames, from the last light on gold balloons to a silhouette against the sky.']
   ];
@@ -356,7 +367,7 @@ function projectIndex() {
   }
 
   selection.forEach(([title,place,frames,slug,group],i) => {
-    if (group === 'archive') return;
+    if (group === 'archive' || hiddenProjects.has(slug) || unlistedProjects.has(slug)) return;
     const section = document.getElementById(group);
     const row = opener(i,'<span>'+String(section.children.length).padStart(2,'0')+'</span><strong>'+title+'</strong><small>'+place+'</small>↗');
     row.className = 'row';
@@ -400,7 +411,7 @@ function archive() {
   const themes = document.querySelector('#themes');
   const categories = new Set(['All']);
   selection.forEach(([title,place,frames,slug],i) => {
-    if (!isArchive(i)) return;
+    if (!isArchive(i) || hiddenProjects.has(slug)) return;
     categories.add(place);
     const tile = opener(i,'');
     tile.id = slug;
@@ -446,9 +457,16 @@ function archive() {
   const project = selection[bySlug(params.get('project'))];
   filter(theme && (!project || project[1]===theme) ? theme : 'All');
 }
-if (work) gallery();
+if (sharedProjectPage) {
+  const index = bySlug(sharedProjectPage);
+  const cover = opener(index, '');
+  cover.setAttribute('aria-label', 'View photographs from ' + selection[index][0]);
+  cover.append(photo(index, 0, true));
+  document.querySelector('#shared-gallery').append(cover);
+  if (new URLSearchParams(location.search).has('frame')) restore();
+} else if (work) gallery();
 else {
   projectIndex();
   archive();
 }
-restore();
+if (!sharedProjectPage) restore();
